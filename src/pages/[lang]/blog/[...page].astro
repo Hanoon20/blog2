@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { site } from '../../../config/site';
+import { enabledLangs, defaultLang, localePath, t, type Lang } from '../../../i18n/ui';
+import { getArticles, altsForStatic } from '../../../utils/articles';
+import { breadcrumbLd } from '../../../utils/seo';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const out = [];
+  for (const l of enabledLangs.filter((x) => x.code !== defaultLang)) {
+    out.push(...paginate(await getArticles(l.code), { params: { lang: l.code }, pageSize: 9 }));
+  }
+  return out;
+}) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const { page } = Astro.props;
+const n = page.currentPage;
+const path = n === 1 ? localePath(lang, '/blog/') : localePath(lang, `/blog/${n}/`);
+const abs = (p?: string) => (p ? new URL(p, site.url).href : undefined);
+---
+<BaseLayout title={n === 1 ? `${t(lang, 'blog_title')} | ${site.name}` : `${t(lang, 'blog_title')} – ${n} | ${site.name}`} path={path}
+  description={t(lang, 'blog_desc')} alternates={n === 1 ? altsForStatic('/blog/') : []}
+  jsonLd={[breadcrumbLd([{ name: t(lang, 'bc_home'), path: localePath(lang, '/') }, { name: t(lang, 'bc_articles'), path: localePath(lang, '/blog/') }])]}>
+  <Fragment slot="head">
+    {page.url.prev && <link rel="prev" href={abs(page.url.prev)} />}
+    {page.url.next && <link rel="next" href={abs(page.url.next)} />}
+  </Fragment>
+  <div class="container page">
+    <Breadcrumbs items={[{ name: t(lang, 'bc_home'), href: localePath(lang, '/') }, { name: t(lang, 'bc_articles') }]} />
+    <h1>{t(lang, 'blog_h1')}</h1>
+    <p class="lead muted">{t(lang, 'blog_lead')}</p>
+    {page.data.length ? <div class="grid-3">{page.data.map((a) => <ArticleCard article={a} />)}</div> : <div class="empty">{t(lang, 'no_articles')}</div>}
+    <Pagination page={page} />
+  </div>
+</BaseLayout>

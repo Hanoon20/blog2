@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { site } from '../config/site';
+import { getArticles, altsForStatic } from '../utils/articles';
+import { websiteLd, organizationLd } from '../utils/seo';
+
+const articles = await getArticles();
+const lead = articles.find((a) => a.data.featured) ?? articles[0];
+const side = articles.filter((a) => a !== lead).slice(0, 2);
+const more = articles.filter((a) => a !== lead && !side.includes(a)).slice(0, 6);
+const templates = [
+  { name: 'Inventory tracker', href: '/templates/google-sheets-inventory-template/' },
+  { name: 'Expense tracker', href: '/excel/track-business-expenses-excel/' },
+  { name: 'Customer payment tracker', href: '/templates/customer-payment-tracker-template/' },
+  { name: 'Weekly planner', href: '/templates/weekly-planner-template-excel-google-sheets/' },
+  { name: 'Sales tracker' }, { name: 'Invoice template' }, { name: 'Dashboard template' },
+];
+---
+<BaseLayout
+  title={`${site.name} – Excel, Google Sheets & Business Automation Guides`}
+  description="Practical Excel, Google Sheets and automation guides that help you work smarter, simplify business operations and save time."
+  path="/"
+  alternates={altsForStatic('/')}
+  jsonLd={[websiteLd(), organizationLd()]}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Spreadsheets · Dashboards · Automation</span>
+        <h1>Smarter Spreadsheets. Better Workflows. Less Busywork.</h1>
+        <p class="lead">Practical Excel, Google Sheets and automation guides that help you work smarter, simplify business operations and save time.</p>
+        <div class="cta-row">
+          <a class="btn" href="/blog/">Explore Tutorials</a>
+          <a class="btn btn--ghost" href="/templates/">Browse Free Templates</a>
+        </div>
+      </div>
+      <HeroVisual />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head"><h2>Featured guides</h2><a class="link-arrow" href="/blog/">All articles →</a></div>
+      {lead ? (
+        <div class="feature">
+          <ArticleCard article={lead} large />
+          <div class="side">{side.map((a) => <ArticleCard article={a} />)}</div>
+        </div>
+      ) : (
+        <div class="empty">No articles published yet. Add Markdown files to <code>src/content/articles/</code> and they appear here automatically.</div>
+      )}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head"><h2>Explore by topic</h2></div>
+      <div class="cat-grid" data-reveal>
+        {site.categories.map((c) => (
+          <a class="cat-item" href={`/${c.slug}/`}>
+            <h3>{c.name}<span class="arr" aria-hidden="true">→</span></h3>
+            <p>{c.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head"><h2>More tutorials</h2><a class="link-arrow" href="/blog/">View all →</a></div>
+        <div class="grid-3">{more.map((a) => <ArticleCard article={a} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section templates">
+    <div class="container tpl-grid">
+      <div data-reveal>
+        <span class="eyebrow">Free templates</span>
+        <h2>Spreadsheet templates for everyday business tasks</h2>
+        <p class="muted">Download free, ready-to-use .xlsx templates that work in Excel and Google Sheets, each explained step by step. More are on the way.</p>
+        <a class="btn" href="/templates/">Explore Free Templates</a>
+      </div>
+      <div data-reveal>
+        <ul class="tpl-list">{templates.map((t) => (
+          <li>{t.href ? <a href={t.href}>{t.name}</a> : t.name}{' '}{t.href ? <span class="badge">Free download</span> : <span class="note">coming soon</span>}</li>
+        ))}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>

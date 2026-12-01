@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroVisual from '../../components/HeroVisual.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { site } from '../../config/site';
+import { enabledLangs, defaultLang, localePath, t, type Lang } from '../../i18n/ui';
+import { getArticles, altsForStatic, categoryName, categoryDesc } from '../../utils/articles';
+import { websiteLd, organizationLd } from '../../utils/seo';
+
+export function getStaticPaths() {
+  return enabledLangs.filter((l) => l.code !== defaultLang).map((l) => ({ params: { lang: l.code } }));
+}
+const lang = Astro.params.lang as Lang;
+const articles = await getArticles(lang);
+const lead = articles.find((a) => a.data.featured) ?? articles[0];
+const side = articles.filter((a) => a !== lead).slice(0, 2);
+const more = articles.filter((a) => a !== lead && !side.includes(a)).slice(0, 6);
+const cats = site.categories.filter((c) => articles.some((a) => a.data.category === c.slug));
+// Template articles exist in English only until translated, so link to the English page.
+const templates = [
+  { key: 'tn_inventory', href: '/templates/google-sheets-inventory-template/' },
+  { key: 'tn_expense', href: '/excel/track-business-expenses-excel/' },
+  { key: 'tn_payments', href: '/templates/customer-payment-tracker-template/' },
+  { key: 'tn_planner', href: '/templates/weekly-planner-template-excel-google-sheets/' },
+  { key: 'tn_sales' }, { key: 'tn_invoice' }, { key: 'tn_dashboard' },
+];
+const base = localePath(lang, '/');
+---
+<BaseLayout title={`${site.name} – ${t(lang, 'home_title')}`} description={t(lang, 'hero_lead')} path={base}
+  alternates={altsForStatic('/')} jsonLd={[websiteLd(), organizationLd()]}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">{t(lang, 'hero_eyebrow')}</span>
+        <h1>{t(lang, 'hero_h1')}</h1>
+        <p class="lead">{t(lang, 'hero_lead')}</p>
+        <div class="cta-row">
+          <a class="btn" href={localePath(lang, '/blog/')}>{t(lang, 'cta_tutorials')}</a>
+          <a class="btn btn--ghost" href={localePath(lang, '/templates/')}>{t(lang, 'cta_templates')}</a>
+        </div>
+      </div>
+      <HeroVisual />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head"><h2>{t(lang, 'featured')}</h2><a class="link-arrow" href={localePath(lang, '/blog/')}>{t(lang, 'all_articles')}</a></div>
+      {lead ? (
+        <div class="feature">
+          <ArticleCard article={lead} large />
+          <div class="side">{side.map((a) => <ArticleCard article={a} />)}</div>
+        </div>
+      ) : <div class="empty">{t(lang, 'no_articles')}</div>}
+    </div>
+  </section>
+
+  {cats.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head"><h2>{t(lang, 'topics')}</h2></div>
+        <div class="cat-grid" data-reveal>
+          {cats.map((c) => (
+            <a class="cat-item" href={localePath(lang, `/${c.slug}/`)}>
+              <h3>{categoryName(c.slug, lang)}<span class="arr" aria-hidden="true">→</span></h3>
+              <p>{categoryDesc(c.slug, lang)}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {more.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head"><h2>{t(lang, 'more_tutorials')}</h2><a class="link-arrow" href={localePath(lang, '/blog/')}>{t(lang, 'view_all')}</a></div>
+        <div class="grid-3">{more.map((a) => <ArticleCard article={a} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section templates">
+    <div class="container tpl-grid">
+      <div data-reveal>
+        <span class="eyebrow">{t(lang, 'tpl_eyebrow')}</span>
+        <h2>{t(lang, 'tpl_h2')}</h2>
+        <p class="muted">{t(lang, 'tpl_p')}</p>
+        <a class="btn" href="/templates/">{t(lang, 'tpl_cta')} ({t(lang, 'in_english')})</a>
+      </div>
+      <div data-reveal>
+        <ul class="tpl-list">{templates.map((x) => (
+          <li>{x.href ? <a href={x.href} hreflang="en">{t(lang, x.key)}</a> : t(lang, x.key)}{' '}{x.href ? <span class="badge">{t(lang, 'free_download')} · {t(lang, 'in_english')}</span> : <span class="note">{t(lang, 'coming_soon')}</span>}</li>
+        ))}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>

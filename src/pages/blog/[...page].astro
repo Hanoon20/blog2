@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Pagination from '../../components/Pagination.astro';
+import { site } from '../../config/site';
+import { getArticles, altsForStatic } from '../../utils/articles';
+import { breadcrumbLd } from '../../utils/seo';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const articles = await getArticles();
+  return paginate(articles, { pageSize: 9 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const n = page.currentPage;
+const path = n === 1 ? '/blog/' : `/blog/${n}/`;
+const abs = (p?: string) => (p ? new URL(p, site.url).href : undefined);
+const title = n === 1 ? `All Tutorials & Guides | ${site.name}` : `Tutorials & Guides – Page ${n} | ${site.name}`;
+---
+<BaseLayout title={title} path={path} alternates={n === 1 ? altsForStatic('/blog/') : []}
+  description={n === 1 ? 'Browse every Excel, Google Sheets, dashboard and automation tutorial in one place, newest first.' : `Older Excel, Google Sheets and automation tutorials – page ${n}.`}
+  jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Articles', path: '/blog/' }])]}>
+  <Fragment slot="head">
+    {page.url.prev && <link rel="prev" href={abs(page.url.prev)} />}
+    {page.url.next && <link rel="next" href={abs(page.url.next)} />}
+  </Fragment>
+  <div class="container page">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Articles' }]} />
+    <h1>All tutorials</h1>
+    <p class="lead muted">Practical guides on spreadsheets, dashboards and automation, newest first.</p>
+    {page.data.length ? <div class="grid-3">{page.data.map((a) => <ArticleCard article={a} />)}</div>
+      : <div class="empty">No articles yet.</div>}
+    <Pagination page={page} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,98 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TOC from '../../components/TOC.astro';
+import Share from '../../components/Share.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { site } from '../../config/site';
+import { getArticles, articleUrl, categoryName, fmtDate, readingMinutes, relatedFor, altsForArticle } from '../../utils/articles';
+import { breadcrumbLd } from '../../utils/seo';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((article) => ({ params: { category: article.data.category, slug: article.id }, props: { article } }));
+}
+const { article } = Astro.props;
+const d = article.data;
+const all = await getArticles();
+const { Content, headings } = await render(article);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const path = articleUrl(article);
+const url = new URL(path, site.url).href;
+const related = relatedFor(article, all);
+const alts = await altsForArticle(article);
+const sameCat = all.filter((a) => a.data.category === d.category);
+const i = sameCat.findIndex((a) => a.id === article.id);
+const newer = sameCat[i - 1], older = sameCat[i + 1];
+const authorName = d.author ?? site.author.name;
+const author = site.author.isPerson ? { '@type': 'Person', name: authorName, ...(site.author.url ? { url: site.author.url } : {}) } : { '@type': 'Organization', name: site.name };
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: d.title, description: d.seoDescription ?? d.description,
+  datePublished: d.publishedDate.toISOString(), dateModified: (d.updatedDate ?? d.publishedDate).toISOString(),
+  author, publisher: { '@type': 'Organization', name: site.name }, mainEntityOfPage: url,
+  ...(d.image ? { image: new URL(d.image, site.url).href } : {}),
+};
+const crumbs = [{ name: 'Home', path: '/' }, { name: categoryName(d.category), path: `/${d.category}/` }, { name: d.title, path }];
+---
+<BaseLayout title={d.seoTitle ?? `${d.title} | ${site.name}`} description={d.seoDescription ?? d.description}
+  path={path} type="article" image={d.image} alternates={alts} jsonLd={[ld, breadcrumbLd(crumbs)]}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={d.publishedDate.toISOString()} />
+    {d.updatedDate && <meta property="article:modified_time" content={d.updatedDate.toISOString()} />}
+    <meta property="article:section" content={categoryName(d.category)} />
+    {d.tags.map((t) => <meta property="article:tag" content={t} />)}
+  </Fragment>
+  <div class="container page">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: categoryName(d.category), href: `/${d.category}/` }, { name: d.title }]} />
+    <header class="article-head">
+      <span class="eyebrow">{categoryName(d.category)}</span>
+      <h1>{d.title}</h1>
+      <p class="lead muted">{d.description}</p>
+      <p class="meta">
+        <span>By {authorName}</span>
+        <span>{readingMinutes(article)} min read</span>
+        <time datetime={d.publishedDate.toISOString()}>Published {fmtDate(d.publishedDate)}</time>
+        {d.updatedDate && <time datetime={d.updatedDate.toISOString()}>Updated {fmtDate(d.updatedDate)}</time>}
+      </p>
+      {d.image && <img class="hero-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="630" fetchpriority="high" decoding="async" />}
+    </header>
+
+    <div class="article-wrap">
+      <article class="prose">
+        {d.status === 'demo' && <p class="callout" role="note"><strong>Demo content.</strong> This guide has not yet been independently verified step by step. Test it on a copy of your own data before relying on it.</p>}
+        {d.affiliate && <AffiliateDisclosure />}
+        <Content />
+        {d.download && (
+          <aside class="download">
+            <p><strong>Download:</strong> {d.download.title}</p>
+            <a class="btn" href={d.download.url} download>Download resource</a>
+          </aside>
+        )}
+        <AdSlot slot="bottom" />
+        <Share url={url} title={d.title} />
+        {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <span class="badge">{t}</span>)}</p>}
+        {(newer || older) && (
+          <nav class="pn" aria-label="More in this topic">
+            {older ? <a href={articleUrl(older)}><small>Previous</small>{older.data.title}</a> : <span />}
+            {newer ? <a href={articleUrl(newer)} class="r"><small>Next</small>{newer.data.title}</a> : <span />}
+          </nav>
+        )}
+      </article>
+      <aside class="side-col">
+        <TOC headings={toc} />
+        <AdSlot slot="sidebar" />
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="section" aria-labelledby="rel">
+        <h2 id="rel">Related articles</h2>
+        <div class="grid-3">{related.map((a) => <ArticleCard article={a} />)}</div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

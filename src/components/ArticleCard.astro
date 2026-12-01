@@ -1,0 +1,22 @@
+---
+import { articleUrl, articleLang, categoryName, fmtDate, readingMinutes, type Article } from '../utils/articles';
+import { t } from '../i18n/ui';
+interface Props { article: Article; large?: boolean }
+const { article, large = false } = Astro.props;
+const d = article.data;
+const lang = articleLang(article);
+const shown = d.updatedDate ?? d.publishedDate;
+---
+<article class:list={['card', { 'lead-card': large }]} data-reveal>
+  <div class="tile" aria-hidden={d.image ? undefined : 'true'}>
+    {d.image ? <img src={d.image} alt={d.imageAlt ?? ''} loading="lazy" width="640" height="360" /> : categoryName(d.category, lang)}
+  </div>
+  <div class="meta">
+    <span class="cat">{categoryName(d.category, lang)}</span>
+    <span>{readingMinutes(article)} {t(lang, 'min_read')}</span>
+    <time datetime={shown.toISOString()}>{d.updatedDate ? t(lang, 'updated') : t(lang, 'published')} {fmtDate(shown, lang)}</time>
+    {d.status === 'demo' && <span class="badge">{t(lang, 'demo')}</span>}
+  </div>
+  <h3><a href={articleUrl(article)}>{d.title}</a></h3>
+  <p>{d.description}</p>
+</article>

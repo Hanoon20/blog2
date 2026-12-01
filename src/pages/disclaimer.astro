@@ -1,0 +1,9 @@
+---
+import PageLayout from '../components/PageLayout.astro';
+import { site } from '../config/site';
+---
+<PageLayout title="Disclaimer" description={`Important notes about the information published on ${site.name}.`}>
+  <p class="callout" role="note"><strong>Template notice:</strong> this page is a general starting point, not legal advice. Have it reviewed against the laws that apply to you before relying on it.</p>
+  <p>The information on this site is for general educational purposes. It is not professional financial, legal, tax or accounting advice.</p>
+  <p>Spreadsheet software changes over time, so menus and behaviour may differ from what is described. Some links may be affiliate links; these are disclosed on the pages where they appear.</p>
+</PageLayout>

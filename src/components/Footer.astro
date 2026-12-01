@@ -1,0 +1,31 @@
+---
+import { site } from '../config/site';
+import { langFromPath, localePath, t } from '../i18n/ui';
+const lang = langFromPath(Astro.url.pathname);
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href={localePath(lang, '/')}><span class="logo-mark" aria-hidden="true">{site.logo.mark}</span>{site.logo.text}</a>
+        <p class="muted" style="margin-top:1rem;max-width:22rem">{lang === 'en' ? site.description : t(lang, 'hero_lead')}</p>
+        {site.social.length > 0 && (
+          <ul style="display:flex;gap:1rem;margin-top:1rem">
+            {site.social.map((s) => <li><a href={s.url} rel="noopener me" target="_blank">{s.label}</a></li>)}
+          </ul>
+        )}
+      </div>
+      <div><h4>{t(lang, 'ft_topics')}</h4><ul>{site.categories.map((c) => <li><a href={localePath(lang, `/${c.slug}/`)}>{t(lang, `cat_${c.slug}_name`) || c.name}</a></li>)}</ul></div>
+      <div><h4>{t(lang, 'ft_site')}</h4><ul>
+        <li><a href="/about/">{t(lang, 'ft_about')}</a></li><li><a href="/contact/">{t(lang, 'ft_contact')}</a></li>
+        <li><a href={localePath(lang, '/search/')}>{t(lang, 'ft_search')}</a></li><li><a href={localePath(lang, '/') + '#newsletter'}>{t(lang, 'ft_newsletter')}</a></li>
+      </ul></div>
+      <div><h4>{t(lang, 'ft_legal')}</h4><ul>
+        <li><a href="/privacy-policy/">{t(lang, 'privacy')}</a></li><li><a href="/terms/">{t(lang, 'terms')}</a></li>
+        <li><a href="/disclaimer/">{t(lang, 'disclaimer')}</a></li><li><a href="/cookie-policy/">{t(lang, 'cookie')}</a></li>
+      </ul></div>
+    </div>
+    <p class="copy">© {year} {site.name}. {t(lang, 'ft_rights')}</p>
+  </div>
+</footer>

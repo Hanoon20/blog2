@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title={`Search | ${site.name}`} description={`Search ${site.name} tutorials on Excel, Google Sheets and automation.`} noindex>
+  <div class="container narrow page">
+    <h1>Search</h1>
+    <form role="search" action="/search/" method="get" class="search-form" data-search-form>
+      <label class="sr-only" for="q">Search articles</label>
+      <input id="q" name="q" type="search" placeholder="e.g. SUMIFS, inventory, Apps Script" autocomplete="off" />
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <p class="muted" data-search-status aria-live="polite"></p>
+    <ul class="results" data-search-results></ul>
+    <p class="muted">Or browse by topic: {site.categories.map((c, i) => <span><a href={`/${c.slug}/`}>{c.name}</a>{i < site.categories.length - 1 ? ', ' : ''}</span>)}</p>
+  </div>
+  <script>import '../scripts/search.ts';</script>
+</BaseLayout>

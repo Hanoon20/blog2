@@ -1,0 +1,69 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { languages, langFromPath, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  title: string;        // full <title>; keep unique per page
+  description: string;  // unique meta description
+  path?: string;        // canonical path, defaults to current path
+  image?: string;       // OG image (absolute or site-relative)
+  noindex?: boolean;    // utility pages: search, 404, etc.
+  type?: 'website' | 'article';
+  jsonLd?: object[];
+  alternates?: { code: Lang; url: string }[]; // translations of this page (hreflang + language switcher)
+}
+const { title, description, path = Astro.url.pathname, image, noindex = false, type = 'website', jsonLd = [], alternates = [] } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const L = languages.find((l) => l.code === lang)!;
+const abs = (p: string) => new URL(p, site.url).href;
+const canonical = abs(path);
+const og = new URL(image ?? site.ogImage, site.url).href;
+const hreflangs = alternates.length > 1 ? alternates.map((a) => ({ hreflang: languages.find((l) => l.code === a.code)!.htmlLang, href: abs(a.url) })) : [];
+const xdefault = alternates.find((a) => a.code === 'en');
+---
+<!doctype html>
+<html lang={L.htmlLang} dir={L.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    {hreflangs.map((h) => <link rel="alternate" hreflang={h.hreflang} href={h.href} />)}
+    {hreflangs.length > 0 && xdefault && <link rel="alternate" hreflang="x-default" href={abs(xdefault.url)} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href="/rss.xml" />
+    <meta name="theme-color" content="#F8F9F6" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content={L.htmlLang.replace('-', '_')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {site.ads.adsensePublisherId && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.ads.adsensePublisherId}`} crossorigin="anonymous"></script>
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang, 'skip')}</a>
+    <Nav alternates={alternates} />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>import '../scripts/ui.ts';</script>
+  </body>
+</html>

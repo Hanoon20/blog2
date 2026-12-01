@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { site } from '../../config/site';
+import { getArticles, altsForCategory } from '../../utils/articles';
+import { breadcrumbLd } from '../../utils/seo';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return site.categories.map((c) => ({
+    params: { category: c.slug },
+    props: { cat: c, articles: all.filter((a) => a.data.category === c.slug) },
+  }));
+}
+const { cat, articles } = Astro.props;
+const path = `/${cat.slug}/`;
+const alts = await altsForCategory(cat.slug);
+---
+<BaseLayout title={`${cat.name} Tutorials & Guides | ${site.name}`} description={`${cat.description} Browse all ${cat.name} guides on ${site.name}.`}
+  noindex={articles.length === 0} alternates={alts}
+  jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: cat.name, path }])]}>
+  <div class="container page">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: cat.name }]} />
+    <h1>{cat.name}</h1>
+    <p class="lead muted">{cat.description}</p>
+    {articles.length ? <div class="grid-3">{articles.map((a) => <ArticleCard article={a} />)}</div>
+      : <div class="empty">Guides for this topic are being prepared. In the meantime, <a href="/blog/">browse all articles</a> or <a href="/search/">search</a>.</div>}
+  </div>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import { langFromPath, t } from '../i18n/ui';
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const u = encodeURIComponent(url), tt = encodeURIComponent(title);
+const links = [
+  ['X', `https://twitter.com/intent/tweet?url=${u}&text=${tt}`],
+  ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+  ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+  ['WhatsApp', `https://wa.me/?text=${tt}%20${u}`],
+];
+---
+<div class="share">
+  <span>{t(lang, 'share')}</span>
+  {links.map(([n, h]) => <a href={h} target="_blank" rel="noopener noreferrer">{n}</a>)}
+  <button type="button" data-copy data-copied={t(lang, 'copied')}>{t(lang, 'copy_link')}</button>
+</div>
+<script is:inline>
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(location.href).then(function () { b.textContent = b.getAttribute('data-copied') || 'Copied'; }).catch(function () {});
+    });
+  });
+</script>

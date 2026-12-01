@@ -1,0 +1,12 @@
+---
+import { langFromPath, t } from '../i18n/ui';
+interface Props { headings: { depth: number; slug: string; text: string }[] }
+const { headings } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+---
+{headings.length > 1 && (
+  <nav class="toc" aria-label={t(lang, 'on_this_page')}>
+    <p class="toc-title">{t(lang, 'on_this_page')}</p>
+    <ol>{headings.map((h) => <li class={h.depth === 3 ? 'sub' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+  </nav>
+)}

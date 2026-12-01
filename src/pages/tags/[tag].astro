@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { site } from '../../config/site';
+import { getArticles, tagMap } from '../../utils/articles';
+
+export async function getStaticPaths() {
+  const m = tagMap(await getArticles());
+  return [...m].map(([tag, v]) => ({ params: { tag }, props: { label: v.label, items: v.items } }));
+}
+const { label, items } = Astro.props;
+---
+<!-- Tag pages stay noindex until a tag has 3+ articles, to avoid thin pages -->
+<BaseLayout title={`${label} – Articles | ${site.name}`} description={`Articles tagged “${label}” on ${site.name}.`} noindex={items.length < 3}>
+  <div class="container page">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Articles', href: '/blog/' }, { name: label }]} />
+    <h1>Tag: {label}</h1>
+    <div class="grid-3">{items.map((a) => <ArticleCard article={a} />)}</div>
+  </div>
+</BaseLayout>

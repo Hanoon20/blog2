@@ -1,0 +1,13 @@
+---
+import { langFromPath, t } from '../i18n/ui';
+interface Props { page: { currentPage: number; lastPage: number; url: { prev?: string; next?: string } } }
+const { page } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+---
+{page.lastPage > 1 && (
+  <nav class="pager" aria-label="Pagination">
+    {page.url.prev ? <a class="btn btn--ghost" href={page.url.prev} rel="prev">{t(lang, 'newer')}</a> : <span></span>}
+    <span class="muted">{t(lang, 'page_of').replace('{n}', String(page.currentPage)).replace('{m}', String(page.lastPage))}</span>
+    {page.url.next ? <a class="btn btn--ghost" href={page.url.next} rel="next">{t(lang, 'older')}</a> : <span></span>}
+  </nav>
+)}

@@ -1,0 +1,9 @@
+---
+import PageLayout from '../components/PageLayout.astro';
+import { site } from '../config/site';
+---
+<PageLayout title="Contact" description={`How to get in touch with ${site.name}.`}>
+  {site.contact.email
+    ? <p>Questions, corrections or suggestions? Email us at <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+    : <p>Contact details will be published here soon.</p>}
+</PageLayout>
