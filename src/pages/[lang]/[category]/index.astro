@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { site } from '../../../config/site';
+import { enabledLangs, defaultLang, localePath, t, type Lang } from '../../../i18n/ui';
+import { getArticles, altsForCategory, categoryName, categoryDesc } from '../../../utils/articles';
+import { breadcrumbLd } from '../../../utils/seo';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const l of enabledLangs.filter((x) => x.code !== defaultLang)) {
+    const arts = await getArticles(l.code);
+    for (const c of site.categories) out.push({ params: { lang: l.code, category: c.slug }, props: { articles: arts.filter((a) => a.data.category === c.slug) } });
+  }
+  return out;
+}
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.category as string;
+const { articles } = Astro.props;
+const name = categoryName(slug, lang);
+const path = localePath(lang, `/${slug}/`);
+const alts = await altsForCategory(slug);
+---
+<BaseLayout title={`${name} – ${t(lang, 'cat_suffix')} | ${site.name}`} description={`${categoryDesc(slug, lang)} ${name} – ${site.name}.`}
+  noindex={articles.length === 0} alternates={alts}
+  jsonLd={[breadcrumbLd([{ name: t(lang, 'bc_home'), path: localePath(lang, '/') }, { name, path }])]}>
+  <div class="container page">
+    <Breadcrumbs items={[{ name: t(lang, 'bc_home'), href: localePath(lang, '/') }, { name }]} />
+    <h1>{name}</h1>
+    <p class="lead muted">{categoryDesc(slug, lang)}</p>
+    {articles.length ? <div class="grid-3">{articles.map((a) => <ArticleCard article={a} />)}</div>
+      : <div class="empty">{t(lang, 'cat_empty')} <a href={`/${slug}/`} hreflang="en">{t(lang, 'cat_empty_link')}</a>.</div>}
+  </div>
+</BaseLayout>

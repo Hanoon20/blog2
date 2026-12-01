@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config/site';
+import { enabledLangs, defaultLang, localePath, t, type Lang } from '../../i18n/ui';
+import { categoryName } from '../../utils/articles';
+
+export function getStaticPaths() {
+  return enabledLangs.filter((l) => l.code !== defaultLang).map((l) => ({ params: { lang: l.code } }));
+}
+const lang = Astro.params.lang as Lang;
+---
+<BaseLayout title={`${t(lang, 'search_title')} | ${site.name}`} description={t(lang, 'hero_lead')} noindex>
+  <div class="container narrow page">
+    <h1>{t(lang, 'search_title')}</h1>
+    <form role="search" action={localePath(lang, '/search/')} method="get" class="search-form" data-search-form
+      data-index={localePath(lang, '/search-index.json')} data-found={t(lang, 'found')} data-none={t(lang, 'none')}>
+      <label class="sr-only" for="q">{t(lang, 'search_label')}</label>
+      <input id="q" name="q" type="search" placeholder={t(lang, 'search_placeholder')} autocomplete="off" />
+      <button class="btn" type="submit">{t(lang, 'search_btn')}</button>
+    </form>
+    <p class="muted" data-search-status aria-live="polite"></p>
+    <ul class="results" data-search-results></ul>
+    <p class="muted">{t(lang, 'browse')} {site.categories.map((c, i) => <span><a href={localePath(lang, `/${c.slug}/`)}>{categoryName(c.slug, lang)}</a>{i < site.categories.length - 1 ? ', ' : ''}</span>)}</p>
+  </div>
+  <script>import '../../scripts/search.ts';</script>
+</BaseLayout>
