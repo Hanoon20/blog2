@@ -186,3 +186,17 @@ p{margin:0 0 1em} a{color:inherit} img,svg{max-width:100%;height:auto}
 [dir="rtl"] .prose blockquote,[dir="rtl"] .callout{border-left:0;border-right:4px solid var(--accent)}
 [dir="rtl"] .prose ul,[dir="rtl"] .prose ol{padding-left:0;padding-right:1.4rem}
 [dir="rtl"] .prose th,[dir="rtl"] .prose td{text-align:right}
+
+/* ===== RTL (Arabic) refinements ===== */
+[dir="rtl"] pre,[dir="rtl"] code{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] pre{text-align:left}
+[dir="rtl"] .feature .side{border-left:0;padding-left:0;border-right:1px solid var(--border);padding-right:2.5rem}
+[dir="rtl"] .toc{border-left:0;padding-left:0;border-right:2px solid var(--border);padding-right:1rem}
+[dir="rtl"] .toc .sub{padding-left:0;padding-right:.9rem}
+[dir="rtl"] .pn .r{text-align:left}
+[dir="rtl"] .cat-grid{border-left:0;border-right:1px solid var(--border)}
+[dir="rtl"] .cat-item{border-right:0;border-left:1px solid var(--border)}
+[dir="rtl"] .cat-item .arr{display:inline-block;transform:scaleX(-1)}
+[dir="rtl"] .cat-item:hover .arr{transform:scaleX(-1) translateX(4px)}
+[dir="rtl"] .link-arrow{unicode-bidi:plaintext}
+@media (max-width:860px){[dir="rtl"] .feature .side{border:0;padding:0}}

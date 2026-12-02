@@ -38,3 +38,21 @@ Empty categories and tags with fewer than 3 articles are `noindex` and left out 
 ## Affiliate links
 Use the plain HTML form so rel is correct: `<a href="..." rel="sponsored nofollow noopener">`.
 Set `affiliate: true` in an article's front matter to show the disclosure box.
+
+## Languages and the publishing workflow
+Languages are configured in `src/i18n/ui.ts` (dictionary + `enabled` flag). Live now: English, Spanish, Portuguese (Brazil), French, German, Indonesian, Hindi and Arabic (right-to-left).
+
+**Every new post = one English file plus one file per enabled language, same file name:**
+```
+src/content/articles/my-post.md        English
+src/content/articles/es/my-post.md     Spanish
+src/content/articles/pt-br/my-post.md  Portuguese (Brazil)
+src/content/articles/fr/my-post.md     French
+src/content/articles/de/my-post.md     German
+src/content/articles/id/my-post.md     Indonesian
+src/content/articles/hi/my-post.md     Hindi
+src/content/articles/ar/my-post.md     Arabic (right-to-left)
+```
+Translate the front matter text (title, description, imageAlt, tags, seoTitle, seoDescription) and the body. Keep `category`, `image` and dates the same. Link to the same language (`/es/excel/...`) when that translation exists, otherwise to the English page.
+Excel/Sheets function names and argument separators change with the language (SUM = SUMA, SOMA, SOMME, SUMME), so check every formula in each translation.
+Run `python3 tools/translation_status.py -v` to see which translations are still missing.
