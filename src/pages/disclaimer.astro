@@ -3,7 +3,14 @@ import PageLayout from '../components/PageLayout.astro';
 import { site } from '../config/site';
 ---
 <PageLayout title="Disclaimer" description={`Important notes about the information published on ${site.name}.`}>
-  <p class="callout" role="note"><strong>Template notice:</strong> this page is a general starting point, not legal advice. Have it reviewed against the laws that apply to you before relying on it.</p>
+  <p><em>Last updated: 5 December 2026</em></p>
   <p>The information on this site is for general educational purposes. It is not professional financial, legal, tax or accounting advice.</p>
-  <p>Spreadsheet software changes over time, so menus and behaviour may differ from what is described. Some links may be affiliate links; these are disclosed on the pages where they appear.</p>
+  <h2>Software changes</h2>
+  <p>Spreadsheet software changes over time, so menus and behaviour may differ from what is described.</p>
+  <h2>Trademarks</h2>
+  <p>Microsoft and Excel are trademarks of Microsoft. Google, Google Sheets and Google Forms are trademarks of Google. {site.name} is independent and is not affiliated with or endorsed by either company.</p>
+  <h2>Affiliate links</h2>
+  <p>If a page contains affiliate links, this is disclosed on that page.</p>
+  <h2>Corrections</h2>
+  <p>Found a mistake? Please tell us through the <a href="/contact/">contact page</a>.</p>
 </PageLayout>

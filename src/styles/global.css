@@ -136,7 +136,7 @@ p{margin:0 0 1em} a{color:inherit} img,svg{max-width:100%;height:auto}
 .toc-title{font:700 .75rem var(--font-heading);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
 .toc ol{list-style:none;margin:0;padding:0}.toc li{margin:.35rem 0}.toc .sub{padding-left:.9rem}
 .toc a{text-decoration:none;color:var(--muted)}.toc a:hover{color:var(--accent)}
-@media (max-width:960px){.article-wrap{grid-template-columns:1fr;gap:1.5rem}.side-col{position:static;order:-1}.toc{max-height:none}}
+@media (max-width:960px){.article-wrap{grid-template-columns:minmax(0,1fr);gap:1.5rem}.side-col{position:static;order:-1}.toc{max-height:none}}
 
 .prose{max-width:70ch;font-size:1.06rem;line-height:1.75}
 .prose h2{margin-top:2.4rem;font-size:1.6rem}.prose h3{margin-top:1.8rem;font-size:1.25rem}
@@ -145,6 +145,7 @@ p{margin:0 0 1em} a{color:inherit} img,svg{max-width:100%;height:auto}
 .prose code{background:var(--accent-soft);padding:.1em .35em;border-radius:4px;font-size:.9em}
 .prose pre{padding:1rem;border-radius:var(--radius);overflow-x:auto;font-size:.88rem;line-height:1.55}
 .prose pre code{background:none;padding:0}
+.prose :not(pre)>code{overflow-wrap:anywhere}
 .prose table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.92rem;margin:1.2rem 0;max-width:100%}
 .prose th,.prose td{border:1px solid var(--border);padding:.5rem .8rem;text-align:left;white-space:nowrap}
 .prose th{background:var(--accent-soft)}
@@ -164,7 +165,7 @@ p{margin:0 0 1em} a{color:inherit} img,svg{max-width:100%;height:auto}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:3rem}
 
 .search-form{display:flex;gap:.6rem;margin:1.5rem 0}
-.search-form input{flex:1;min-height:48px;padding:.6rem 1rem;font:inherit;border:1.5px solid var(--border);border-radius:var(--radius);background:#fff}
+.search-form input{flex:1;min-width:0;min-height:48px;padding:.6rem 1rem;font:inherit;border:1.5px solid var(--border);border-radius:var(--radius);background:#fff}
 .search-form input:focus{border-color:var(--accent)}
 .results{list-style:none;padding:0;margin:1.5rem 0}
 .results li{padding:1.2rem 0;border-bottom:1px solid var(--border)}

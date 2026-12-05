@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 }
 const { label, items } = Astro.props;
 ---
-<!-- Tag pages stay noindex until a tag has 3+ articles, to avoid thin pages -->
+<!-- Tag pages stay noindex to avoid thin pages -->
 <BaseLayout title={`${label} – Articles | ${site.name}`} description={`Articles tagged “${label}” on ${site.name}.`} noindex={items.length < 3}>
   <div class="container page">
     <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Articles', href: '/blog/' }, { name: label }]} />
