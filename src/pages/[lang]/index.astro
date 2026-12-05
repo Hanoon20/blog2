@@ -23,7 +23,6 @@ const templates = [
   { key: 'tn_expense', href: '/excel/track-business-expenses-excel/' },
   { key: 'tn_payments', href: '/templates/customer-payment-tracker-template/' },
   { key: 'tn_planner', href: '/templates/weekly-planner-template-excel-google-sheets/' },
-  { key: 'tn_sales' }, { key: 'tn_invoice' }, { key: 'tn_dashboard' },
 ];
 const base = localePath(lang, '/');
 ---
@@ -91,7 +90,7 @@ const base = localePath(lang, '/');
       </div>
       <div data-reveal>
         <ul class="tpl-list">{templates.map((x) => (
-          <li>{x.href ? <a href={x.href} hreflang="en">{t(lang, x.key)}</a> : t(lang, x.key)}{' '}{x.href ? <span class="badge">{t(lang, 'free_download')} · {t(lang, 'in_english')}</span> : <span class="note">{t(lang, 'coming_soon')}</span>}</li>
+          <li><a href={x.href} hreflang="en">{t(lang, x.key)}</a>{' '}<span class="badge">{t(lang, 'free_download')} · {t(lang, 'in_english')}</span></li>
         ))}</ul>
       </div>
     </div>

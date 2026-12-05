@@ -6,7 +6,7 @@ const ads = Boolean(site.ads.adsensePublisherId);
 <PageLayout title="Privacy Policy" description={`How ${site.name} handles visitor information.`}>
   <p class="callout" role="note"><strong>Template notice:</strong> this page is a general starting point, not legal advice. Have it reviewed against the laws that apply to you before relying on it.</p>
   <h2>Information we collect</h2>
-  <p>{site.name} does not require an account. If you subscribe to the newsletter, your email address is sent to our email provider so we can send you messages; you can unsubscribe at any time.</p>
+  <p>{site.name} does not require an account.{site.newsletter.endpoint && ' If you subscribe to the newsletter, your email address is sent to our email provider so we can send you messages; you can unsubscribe at any time.'}</p>
   <h2>Analytics and advertising</h2>
   {ads
     ? <p>This site shows ads served by Google AdSense. Google and its partners may use cookies to serve ads based on prior visits. See <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses data</a>.</p>
