@@ -6,6 +6,7 @@ image: /images/google-sheets-dropdown-lists.png
 imageAlt: "Illustration of a Google Sheets status column with an open dropdown showing To do, In progress and Done options."
 tags: ["dropdown list", "data validation", "Google Sheets", "data entry"]
 publishedDate: 2026-11-29
+updatedDate: 2026-12-05
 seoTitle: "How to Create Dropdown Lists in Google Sheets (Step-by-Step)"
 seoDescription: "Learn how to add dropdown lists in Google Sheets from a fixed list or a range, colour options and block invalid entries for cleaner data."
 related: ["customer-payment-tracker-template", "google-sheets-functions-small-business"]
@@ -39,12 +40,54 @@ Now you only change the list in one place, and every dropdown updates. This is i
 
 ## Handling wrong entries
 
-Under **Advanced options** in the rule you can choose what happens when someone types something that is not in the list:
+By default, a dropdown rejects a value that is not in the list. Under **Advanced options** in the rule you can change what happens with invalid data:
 
+- **Reject the input**: the value is not accepted. Keep this when accuracy matters.
 - **Show a warning**: the cell is marked, but the value is allowed.
-- **Reject the input**: the value is not accepted. Use this when accuracy matters.
 
 You can also tick **Show validation help text** to remind people what to choose.
+
+## Choose a display style
+
+Under **Advanced options** you can also pick how the dropdown looks:
+
+- **Chip**: a rounded, coloured label. Good for statuses.
+- **Arrow**: a classic cell with a small arrow.
+- **Plain text**: looks like a normal cell until you click it. Good for large tables.
+
+## Allow more than one choice
+
+Sometimes one cell needs several values, for example the days a staff member can work. Turn on **Allow multiple selections** in the rule. This works only with the chip style, options should not have spaces at the start or end, and Google says it is not currently supported on mobile.
+
+Think before using it. A cell holding "Mon, Tue" is harder to count than separate columns. To count the rows that include Monday, search inside the text:
+
+```text
+=COUNTIF(B2:B50, "*Mon*")
+```
+
+## A second dropdown that depends on the first
+
+Suppose choosing a category should change the list of items. On a sheet named **Lists**, enter:
+
+| Category | Item |
+|---|---|
+| Fruit | Mango |
+| Fruit | Papaya |
+| Vegetable | Carrot |
+| Vegetable | Leeks |
+
+On your main sheet:
+
+1. Make a dropdown in **A2** with the options `Fruit` and `Vegetable`.
+2. In an empty helper cell, such as **H2**, enter:
+
+```text
+=FILTER(Lists!B2:B20, Lists!A2:A20=A2)
+```
+
+3. Make a dropdown in **B2** using **Dropdown (from a range)** with the range **H2:H20**.
+
+Choose Fruit and B2 offers Mango and Papaya. Choose Vegetable and it offers Carrot and Leeks. This setup serves one row. Each extra row needs its own helper range, so it suits order forms better than long tables. If you change the category, check the item again, because the old choice stays in the cell.
 
 ## Build a unique list automatically
 
@@ -69,6 +112,33 @@ And this one shows a label that changes with the choice:
 ```text
 =IF(B2="Done", "Completed", "Open")
 ```
+
+## Count every status at once
+
+For a small summary, list the statuses in **D2:D4** and put this next to the first one, then copy it down:
+
+```text
+=COUNTIF($B$2:$B$50, D2)
+```
+
+To show progress as a percentage of filled rows:
+
+```text
+=IFERROR(COUNTIF(B2:B50, "Done") / COUNTA(B2:B50), 0)
+```
+
+If you have 3 Done rows out of 12 filled rows, this shows 25% once the cell is formatted as a percentage.
+
+## Colour the whole row
+
+Chip colours only affect the dropdown cell. To shade the whole row when a task is done:
+
+1. Select **A2:C50**.
+2. Open **Format → Conditional formatting**.
+3. Choose **Custom formula is** and enter `=$B2="Done"`.
+4. Pick a fill colour and click **Done**.
+
+The dollar sign keeps the rule looking at column B for every cell in the row.
 
 ## Remove or edit a dropdown
 

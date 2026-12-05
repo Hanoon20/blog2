@@ -6,12 +6,19 @@ image: /images/combine-google-sheets-importrange.png
 imageAlt: "Illustration of two source Google Sheets feeding into one combined sheet through an IMPORTRANGE formula."
 tags: ["IMPORTRANGE", "combine sheets", "Google Sheets", "reporting"]
 publishedDate: 2026-11-29
+updatedDate: 2026-12-05
 seoTitle: "Combine Multiple Google Sheets with IMPORTRANGE (Guide)"
 seoDescription: "Learn IMPORTRANGE in Google Sheets: pull data from another file, stack several sheets into one table, and fix the #REF! permission error."
 related: ["how-to-use-query-function", "build-simple-business-dashboard-google-sheets"]
 status: published
 ---
 Many teams keep separate spreadsheets: one per branch, per salesperson or per month. `IMPORTRANGE` lets you read data from those files live into a single master sheet, so you build one report instead of copying and pasting.
+
+## What you need before you start
+
+- Two or more source spreadsheets and one master spreadsheet.
+- The same column order in every source file. The examples here use **Date, Region, Product, Sales** in columns A to D, on a tab named `Sales`.
+- Permission to open each source file.
 
 ## The syntax
 
@@ -68,13 +75,71 @@ Imported data is an array, so refer to columns as `Col1`, `Col2` and so on inste
 
 This totals the fourth column by the second column across both files. See the [QUERY guide](/google-sheets/how-to-use-query-function/) for what each part does.
 
+## A small worked example
+
+Say the first branch file has these rows:
+
+| Date | Region | Product | Sales |
+|---|---|---|---|
+| 2026-11-02 | North | Pen | 450 |
+| 2026-11-05 | South | Notebook | 1200 |
+
+And the second has:
+
+| Date | Region | Product | Sales |
+|---|---|---|---|
+| 2026-11-09 | North | Stapler | 800 |
+| 2026-11-12 | East | Pen | 300 |
+
+Stacking them gives four rows. The QUERY summary from Step 4 then returns East **300**, North **1250** and South **1200**.
+
+## Ignore blank rows
+
+An open range such as `A2:D` also imports empty rows, which can leave large gaps between files. Filter them out:
+
+```text
+=QUERY({IMPORTRANGE(A1, "Sales!A2:D"); IMPORTRANGE(A2, "Sales!A2:D")},
+  "select * where Col1 is not null", 0)
+```
+
+If your date column shows numbers instead of dates, select it and choose **Format → Number → Date**.
+
+## Import only the rows or columns you need
+
+To bring in only the date and sales for the North region from one file:
+
+```text
+=QUERY(IMPORTRANGE(A1, "Sales!A2:D"), "select Col1, Col4 where Col2 = 'North'", 0)
+```
+
+Text inside the query uses single quotes, and it is case-sensitive.
+
+## Show which file each row came from
+
+After stacking, it helps to know the branch. Add a fixed label inside each query:
+
+```text
+={QUERY(IMPORTRANGE(A1, "Sales!A2:D"), "select 'Branch 1', Col1, Col2, Col3, Col4 where Col1 is not null label 'Branch 1' ''", 0);
+  QUERY(IMPORTRANGE(A2, "Sales!A2:D"), "select 'Branch 2', Col1, Col2, Col3, Col4 where Col1 is not null label 'Branch 2' ''", 0)}
+```
+
+Change the two labels to your own branch names.
+
+## Access, limits and refresh
+
+- **Be careful who edits the master file.** Once access has been allowed, editors of the destination spreadsheet can use IMPORTRANGE to pull from any part of that source file, not only the range you chose. Keep private data, such as salaries, in a separate file.
+- **Size limit.** Google caps each request at 10 MB of received data. Import a smaller range, or summarise in the source file first.
+- **Refresh.** Changes usually flow through to an open destination file, and IMPORTRANGE also checks for updates every hour. Long chains of files importing from each other can lag.
+- **Locale.** In spreadsheets that use a comma as the decimal separator, the separators inside formulas and curly braces differ. If a formula copied from here is rejected, check **File → Settings → Locale**.
+
 ## Fixing common errors
 
 | Message or symptom | What to do |
 |---|---|
 | `#REF!` asking to connect sheets | Click **Allow access** in the cell. |
 | `Internal error` or `Could not fetch URL` | Check the URL is complete and you can open the source file. |
-| `Imported range is empty` or missing | The sheet name or range in the quotes is wrong. Sheet names are case-sensitive. |
+| `Imported range is empty` or missing | Check that the sheet name and range in the quotes match the source file exactly. |
+| A stacked formula fails with an array literal error | Test each `IMPORTRANGE` alone first, allow access for each file, and check the column counts match. |
 | `Array result was not expanded` | There is data in the cells where the result needs to spread. Clear them. |
 | Data is slow to update | Importing very large ranges is slow. Import only the columns you need. |
 

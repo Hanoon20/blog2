@@ -6,6 +6,7 @@ image: /images/google-sheets-automatic-backup-apps-script.png
 imageAlt: "Illustration of a Google Sheet being copied on a schedule into a Drive folder of dated backup files."
 tags: ["Google Apps Script", "backup", "Google Drive", "automation"]
 publishedDate: 2026-11-29
+updatedDate: 2026-12-05
 seoTitle: "Automatic Google Sheets Backup with Apps Script"
 seoDescription: "Back up a Google Sheet automatically with Apps Script: create dated copies in a Drive folder on a schedule and delete old backups after 30 days."
 related: ["google-apps-script-email-notifications", "combine-google-sheets-importrange"]
@@ -56,24 +57,57 @@ Replace the `file.makeCopy(name);` line with these two lines, and paste your rea
 
 ## Optional: delete backups older than 30 days
 
-Backups pile up. This second function moves old ones to the trash:
+Backups pile up and use your Google storage. This second function moves old ones to the trash:
 
 ```javascript
 function deleteOldBackups() {
+  const KEEP_AT_LEAST = 4;
   const folder = DriveApp.getFolderById('PASTE_FOLDER_ID_HERE');
+  const prefix = SpreadsheetApp.getActiveSpreadsheet().getName() + ' - backup ';
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - 30);
+
+  const backups = [];
   const files = folder.getFiles();
   while (files.hasNext()) {
     const f = files.next();
-    if (f.getName().indexOf('backup') !== -1 && f.getDateCreated() < cutoff) {
-      f.setTrashed(true);
-    }
+    if (f.getName().indexOf(prefix) === 0) backups.push(f);
   }
+
+  // Newest first, so the latest copies are never touched
+  backups.sort((a, b) => b.getDateCreated() - a.getDateCreated());
+  backups.slice(KEEP_AT_LEAST)
+    .filter((f) => f.getDateCreated() < cutoff)
+    .forEach((f) => f.setTrashed(true));
 }
 ```
 
-Add a second time-driven trigger for it, for example monthly. The script only touches files in that folder whose name contains `backup`, and trashed files can be restored from Drive's bin for a limited time. Test it on a folder that contains only copies first.
+It has two safety rules. It only touches files whose names start with this spreadsheet's name followed by ` - backup `. It also always keeps the four newest backups, so if the backup job stops working, the cleanup cannot remove your last copies. If you rename the spreadsheet, older backups no longer match and you can delete them by hand.
+
+Add a second time-driven trigger for it, for example monthly. Test it first on a folder that contains only copies. Trashed files can be restored from Drive's bin for a limited time.
+
+## Get told when a backup fails
+
+A backup that silently stops is the real risk. When you add a trigger, look for **Failure notification settings** and choose to be notified immediately. Also open the folder once a month and check that the newest copy has a recent date.
+
+## How to restore from a backup
+
+Do not rush to overwrite the original.
+
+1. Open the backup copy from your folder and check that it holds the data you need.
+2. To recover one tab, right-click the tab name, choose **Copy to → Existing spreadsheet** and pick the original file.
+3. Compare the restored tab with the current one, then move the rows or formulas you need.
+4. Check formulas that referred to the old tab, because the restored tab arrives with a new name such as "Copy of Sales".
+
+## How often should you back up?
+
+| How the sheet is used | Suggested schedule |
+|---|---|
+| Edited many times a day, such as sales or stock | Daily (choose **Day timer**) |
+| Edited a few times a week | Weekly |
+| Rarely changed reference lists | Monthly |
+
+If you run it more than once a day, add the time to the file name by changing the date pattern to `'yyyy-MM-dd HHmm'`.
 
 ## Troubleshooting
 
@@ -82,7 +116,7 @@ Add a second time-driven trigger for it, for example monthly. The script only to
 | "Exception: No item with the given ID could be found" | The folder ID is wrong or you do not have access to it. |
 | No backup appears | Open **Executions** in the sidebar to see the error message. |
 | Backups are very large | The file is large. Back up less often, or delete old copies sooner. |
-| Copy has no scripts or triggers | Copies of the spreadsheet do not carry over your trigger settings. Add triggers to the original file only. |
+| The backup copy also contains the script | This is expected, because a script attached to a spreadsheet is copied with it. Your triggers belong to the original, so do not add new ones on the copies. |
 
 <div class="callout">
 
