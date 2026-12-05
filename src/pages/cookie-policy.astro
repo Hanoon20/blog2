@@ -4,8 +4,20 @@ import { site } from '../config/site';
 const ads = Boolean(site.ads.adsensePublisherId);
 ---
 <PageLayout title="Cookie Policy" description={`How ${site.name} uses cookies.`}>
-  <p class="callout" role="note"><strong>Template notice:</strong> this page is a general starting point, not legal advice. Have it reviewed against the laws that apply to you before relying on it.</p>
-  {ads
-    ? <p>This site uses cookies from Google AdSense and its partners to serve and measure ads. If you are in the EEA, UK or Switzerland, a consent banner from a certified consent management platform is required.</p>
-    : <p>This site does not currently set cookies. Fonts are served from our own domain.</p>}
+  <p><em>Last updated: 5 December 2026</em></p>
+  <p>Cookies are small files that a website or its partners store in your browser.</p>
+  <h2>Cookies on this site</h2>
+  {ads ? (
+    <Fragment>
+      <p>This site uses cookies and similar technologies from Google AdSense and its partners to serve ads, limit how often you see them, measure performance and prevent fraud.</p>
+      <p>Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for their consent choices where the law requires it.</p>
+      <p>You can change ad personalisation in <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>.</p>
+    </Fragment>
+  ) : (
+    <p>This site does not currently set advertising or analytics cookies. Fonts are served from our own domain.</p>
+  )}
+  <h2>Managing cookies</h2>
+  <p>You can block or delete cookies in your browser settings. Articles remain readable without them.</p>
+  <h2>More information</h2>
+  <p>See the <a href="/privacy-policy/">privacy policy</a> or <a href="/contact/">contact us</a>.</p>
 </PageLayout>

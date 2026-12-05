@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { site } from '../config/site';
 import { defaultLang, enabledLangs, languages, localePath, type Lang } from '../i18n/ui';
-import { getAllArticles, articleUrl, articleLang, articleSlug, tagMap, getArticles } from '../utils/articles';
+import { getAllArticles, articleUrl, articleLang, articleSlug } from '../utils/articles';
 
 type Alt = { hreflang: string; href: string };
 type Entry = { loc: string; lastmod?: string; alts?: Alt[] };
@@ -10,7 +10,7 @@ const abs = (p: string) => site.url + p;
 const mkAlts = (items: { code: Lang; url: string }[]): Alt[] | undefined =>
   items.length > 1 ? [...items.map((i) => ({ hreflang: hl(i.code), href: abs(i.url) })), { hreflang: 'x-default', href: abs((items.find((i) => i.code === defaultLang) ?? items[0]).url) }] : undefined;
 
-// Only canonical, indexable URLs: no search, no 404, no empty categories, no thin tag pages.
+// Only canonical, indexable URLs: no search, no 404, no empty categories, no tag pages.
 export const GET: APIRoute = async () => {
   const all = await getAllArticles();
   const enabled = all.filter((a) => enabledLangs.some((l) => l.code === articleLang(a)));
@@ -29,7 +29,6 @@ export const GET: APIRoute = async () => {
     const group = enabled.filter((x) => articleSlug(x) === articleSlug(a));
     entries.push({ loc: articleUrl(a), lastmod: day(a.data.updatedDate ?? a.data.publishedDate), alts: mkAlts(group.map((x) => ({ code: articleLang(x), url: articleUrl(x) }))) });
   }
-  for (const [k, v] of tagMap(await getArticles())) if (v.items.length >= 3) entries.push({ loc: `/tags/${k}/` });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
     entries.map((e) => `  <url><loc>${abs(e.loc)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}${(e.alts ?? []).map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`).join('')}</url>`).join('\n') + `\n</urlset>\n`;

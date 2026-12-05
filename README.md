@@ -33,14 +33,14 @@ Fields are validated by `src/content.config.ts`. New articles default to `status
 ## Status
 Stages 1-4 done: homepage, blog index (paginated), category pages, tag pages, article pages (TOC, related, share,
 prev/next, JSON-LD), search page, 404, about/contact/legal pages, sitemap.xml, robots.txt, two starter articles.
-Empty categories and tags with fewer than 3 articles are `noindex` and left out of the sitemap.
+Empty categories and tag pages are `noindex` and left out of the sitemap.
 
 ## Affiliate links
 Use the plain HTML form so rel is correct: `<a href="..." rel="sponsored nofollow noopener">`.
 Set `affiliate: true` in an article's front matter to show the disclosure box.
 
 ## Languages and the publishing workflow
-Languages are configured in `src/i18n/ui.ts` (dictionary + `enabled` flag). Live now: English, Spanish, Portuguese (Brazil), French, German, Indonesian, Hindi and Arabic (right-to-left).
+Languages are configured in `src/i18n/ui.ts` (dictionary + `enabled` flag). Live now: English only. The other seven languages are switched off until they have more articles.
 
 **Every new post = one English file plus one file per enabled language, same file name:**
 ```

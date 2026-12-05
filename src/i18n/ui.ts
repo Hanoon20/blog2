@@ -9,13 +9,13 @@ export interface Language { code: Lang; label: string; htmlLang: string; dir: 'l
 
 export const languages: Language[] = [
   { code: 'en', label: 'English', htmlLang: 'en', dir: 'ltr', enabled: true },
-  { code: 'es', label: 'Español', htmlLang: 'es', dir: 'ltr', enabled: true },
-  { code: 'pt-br', label: 'Português (Brasil)', htmlLang: 'pt-BR', dir: 'ltr', enabled: true },
-  { code: 'hi', label: 'हिन्दी', htmlLang: 'hi', dir: 'ltr', enabled: true },
-  { code: 'fr', label: 'Français', htmlLang: 'fr', dir: 'ltr', enabled: true },
-  { code: 'de', label: 'Deutsch', htmlLang: 'de', dir: 'ltr', enabled: true },
-  { code: 'id', label: 'Bahasa Indonesia', htmlLang: 'id', dir: 'ltr', enabled: true },
-  { code: 'ar', label: 'العربية', htmlLang: 'ar', dir: 'rtl', enabled: true },
+  { code: 'es', label: 'Español', htmlLang: 'es', dir: 'ltr', enabled: false },
+  { code: 'pt-br', label: 'Português (Brasil)', htmlLang: 'pt-BR', dir: 'ltr', enabled: false },
+  { code: 'hi', label: 'हिन्दी', htmlLang: 'hi', dir: 'ltr', enabled: false },
+  { code: 'fr', label: 'Français', htmlLang: 'fr', dir: 'ltr', enabled: false },
+  { code: 'de', label: 'Deutsch', htmlLang: 'de', dir: 'ltr', enabled: false },
+  { code: 'id', label: 'Bahasa Indonesia', htmlLang: 'id', dir: 'ltr', enabled: false },
+  { code: 'ar', label: 'العربية', htmlLang: 'ar', dir: 'rtl', enabled: false },
 ];
 export const defaultLang: Lang = 'en';
 export const enabledLangs = languages.filter((l) => l.enabled);

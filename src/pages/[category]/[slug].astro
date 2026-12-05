@@ -28,7 +28,7 @@ const sameCat = all.filter((a) => a.data.category === d.category);
 const i = sameCat.findIndex((a) => a.id === article.id);
 const newer = sameCat[i - 1], older = sameCat[i + 1];
 const authorName = d.author ?? site.author.name;
-const author = site.author.isPerson ? { '@type': 'Person', name: authorName, ...(site.author.url ? { url: site.author.url } : {}) } : { '@type': 'Organization', name: site.name };
+const author = site.author.isPerson ? { '@type': 'Person', name: authorName, ...(site.author.url ? { url: new URL(site.author.url, site.url).href } : {}) } : { '@type': 'Organization', name: site.name };
 const ld = {
   '@context': 'https://schema.org', '@type': 'BlogPosting',
   headline: d.title, description: d.seoDescription ?? d.description,
@@ -53,7 +53,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: categoryName(d.category), p
       <h1>{d.title}</h1>
       <p class="lead muted">{d.description}</p>
       <p class="meta">
-        <span>By {authorName}</span>
+        <span>By {site.author.url && !d.author ? <a href={site.author.url} rel="author">{authorName}</a> : authorName}</span>
         <span>{readingMinutes(article)} min read</span>
         <time datetime={d.publishedDate.toISOString()}>Published {fmtDate(d.publishedDate)}</time>
         {d.updatedDate && <time datetime={d.updatedDate.toISOString()}>Updated {fmtDate(d.updatedDate)}</time>}
@@ -73,6 +73,12 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: categoryName(d.category), p
           </aside>
         )}
         <AdSlot slot="bottom" />
+        {!d.author && site.author.bio && (
+          <aside class="callout" aria-label="About the author">
+            <strong>About the author</strong>
+            <p>{site.author.bio} <a href="/about/">More about {site.name}</a></p>
+          </aside>
+        )}
         <Share url={url} title={d.title} />
         {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <span class="badge">{t}</span>)}</p>}
         {(newer || older) && (

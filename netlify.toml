@@ -21,3 +21,41 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# Languages that are switched off in src/i18n/ui.ts: send old links to the English page.
+# Netlify serves real files first, so these stop applying if a language is switched on again.
+
+[[redirects]]
+  from = "/es/*"
+  to = "/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/pt-br/*"
+  to = "/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/hi/*"
+  to = "/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/fr/*"
+  to = "/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/de/*"
+  to = "/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/id/*"
+  to = "/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/ar/*"
+  to = "/:splat"
+  status = 302
