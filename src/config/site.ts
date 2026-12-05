@@ -1,40 +1,40 @@
 /**
  * SINGLE SOURCE OF TRUTH FOR BRANDING & SITE SETTINGS.
- * Change the name, domain, author, socials, newsletter and ads here.
+ * Name, domain, author, socials, newsletter and ads live in settings.json
+ * (editable from /admin/). Navigation and categories are set here.
  * Colours live in src/styles/tokens.css.
  */
+import settings from './settings.json';
+
+// The admin panel may leave out empty fields, so everything optional gets a fallback.
+const s: Partial<typeof settings> = settings;
+
 export type Category = { slug: string; name: string; short: string; description: string };
 
 export const site = {
-  name: 'Sheetwork',
-  tagline: 'Smarter spreadsheets. Better workflows.',
-  description:
-    'Practical Excel, Google Sheets and automation guides that help you work smarter, simplify business operations and save time.',
-  url: 'https://mytechbloggg.netlify.app', // change to your custom domain later (no trailing slash)
+  name: s.name || 'Sheetwork',
+  tagline: s.tagline ?? '',
+  description: s.description ?? '',
+  url: (s.url || 'https://mytechbloggg.netlify.app').replace(/\/+$/, ''),
   locale: 'en',
   ogImage: '/images/og-default.png', // fallback social-sharing image (1200x630)
-  logo: { mark: 'S', text: 'Sheetwork' }, // swap for an <img> in Nav.astro later
-  /** Set isPerson:true ONLY when you add a genuine, real author profile. */
-  author: {
-    name: 'Hanoon',
-    bio: 'Mohammed Hanoon is an IT enthusiast specializing in data analytics, spreadsheets, and business automation. He shares practical tech tips and solutions to simplify everyday work.',
-    url: '/about/',
-    isPerson: true,
-  },
+  logo: { mark: (s.name || 'S').charAt(0).toUpperCase(), text: s.name || 'Sheetwork' }, // swap for an <img> in Nav.astro later
+  /** isPerson:true because this is a genuine, real author profile. */
+  author: { name: s.authorName || 'Editorial Team', bio: s.authorBio ?? '', url: '/about/', isPerson: Boolean(s.authorName) },
   /** Add real profiles only, e.g. { label: 'YouTube', url: 'https://…' } */
-  social: [] as { label: string; url: string }[],
+  social: (s.social ?? []) as { label: string; url: string }[],
   newsletter: {
     /** Form action URL from your email provider (Buttondown, Mailchimp, ConvertKit…). Empty = not connected. */
-    endpoint: '',
+    endpoint: s.newsletterEndpoint ?? '',
     emailField: 'email',
   },
   ads: {
-    /** e.g. 'ca-pub-0000000000000000'. Leave empty: no AdSense script loads and no slots render. */
-    adsensePublisherId: '',
+    /** e.g. 'ca-pub-0000000000000000'. Empty: no AdSense script loads and no slots render. */
+    adsensePublisherId: s.adsensePublisherId ?? '',
     /** AdSense ad unit IDs. An empty slot renders nothing. */
-    slots: { sidebar: '', inContent: '', bottom: '' },
+    slots: { sidebar: s.adSidebar ?? '', inContent: '', bottom: s.adBottom ?? '' },
   },
-  contact: { email: 'Hanoon.co@gmail.com' }, // shown on /contact/
+  contact: { email: s.contactEmail ?? '' }, // shown on /contact/
   nav: [
     { label: 'Home', href: '/' },
     { label: 'Excel', href: '/excel/' },

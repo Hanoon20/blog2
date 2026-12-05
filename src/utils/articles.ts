@@ -41,6 +41,7 @@ export function tagMap(all: Article[]) {
   const m = new Map<string, { label: string; items: Article[] }>();
   for (const a of all) for (const t of a.data.tags) {
     const k = slugify(t);
+    if (!k) continue;
     if (!m.has(k)) m.set(k, { label: t, items: [] });
     m.get(k)!.items.push(a);
   }
