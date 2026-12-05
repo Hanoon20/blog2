@@ -15,7 +15,7 @@ export const site = {
   ogImage: '/images/og-default.png', // fallback social-sharing image (1200x630)
   logo: { mark: 'S', text: 'Sheetwork' }, // swap for an <img> in Nav.astro later
   /** Set isPerson:true ONLY when you add a genuine, real author profile. */
-  author: { name: 'Editorial Team', bio: '', url: '', isPerson: false },
+  author: { name: 'Hanoon', bio: '', url: '', isPerson: true },
   /** Add real profiles only, e.g. { label: 'YouTube', url: 'https://…' } */
   social: [] as { label: string; url: string }[],
   newsletter: {
