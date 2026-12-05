@@ -4,16 +4,17 @@ import { langFromPath, t } from '../i18n/ui';
 const lang = langFromPath(Astro.url.pathname);
 const connected = Boolean(site.newsletter.endpoint);
 ---
+{connected && (
 <section class="section newsletter" id="newsletter">
   <div class="container">
     <span class="eyebrow">{t(lang, 'nl_eyebrow')}</span>
     <h2>{t(lang, 'nl_h2')}</h2>
     <p>{t(lang, 'nl_p')}</p>
-    <form class="nl-form" action={connected ? site.newsletter.endpoint : undefined} method="post">
+    <form class="nl-form" action={site.newsletter.endpoint} method="post">
       <label class="sr-only" for="nl-email">{t(lang, 'nl_label')}</label>
-      <input id="nl-email" type="email" name={site.newsletter.emailField} placeholder="you@example.com" autocomplete="email" required disabled={!connected} />
-      <button class="btn" type="submit" disabled={!connected}>{t(lang, 'nl_btn')}</button>
+      <input id="nl-email" type="email" name={site.newsletter.emailField} placeholder="you@example.com" autocomplete="email" required />
+      <button class="btn" type="submit">{t(lang, 'nl_btn')}</button>
     </form>
-    {!connected && <p class="nl-note">{t(lang, 'nl_note')}</p>}
   </div>
 </section>
+)}

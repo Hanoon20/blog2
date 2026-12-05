@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
       <div><h4>{t(lang, 'ft_topics')}</h4><ul>{site.categories.map((c) => <li><a href={localePath(lang, `/${c.slug}/`)}>{t(lang, `cat_${c.slug}_name`) || c.name}</a></li>)}</ul></div>
       <div><h4>{t(lang, 'ft_site')}</h4><ul>
         <li><a href="/about/">{t(lang, 'ft_about')}</a></li><li><a href="/contact/">{t(lang, 'ft_contact')}</a></li>
-        <li><a href={localePath(lang, '/search/')}>{t(lang, 'ft_search')}</a></li><li><a href={localePath(lang, '/') + '#newsletter'}>{t(lang, 'ft_newsletter')}</a></li>
+        <li><a href={localePath(lang, '/search/')}>{t(lang, 'ft_search')}</a></li>{site.newsletter.endpoint && <li><a href={localePath(lang, '/') + '#newsletter'}>{t(lang, 'ft_newsletter')}</a></li>}
       </ul></div>
       <div><h4>{t(lang, 'ft_legal')}</h4><ul>
         <li><a href="/privacy-policy/">{t(lang, 'privacy')}</a></li><li><a href="/terms/">{t(lang, 'terms')}</a></li>

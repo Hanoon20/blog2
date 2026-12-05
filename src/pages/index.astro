@@ -16,7 +16,6 @@ const templates = [
   { name: 'Expense tracker', href: '/excel/track-business-expenses-excel/' },
   { name: 'Customer payment tracker', href: '/templates/customer-payment-tracker-template/' },
   { name: 'Weekly planner', href: '/templates/weekly-planner-template-excel-google-sheets/' },
-  { name: 'Sales tracker' }, { name: 'Invoice template' }, { name: 'Dashboard template' },
 ];
 ---
 <BaseLayout
@@ -83,12 +82,12 @@ const templates = [
       <div data-reveal>
         <span class="eyebrow">Free templates</span>
         <h2>Spreadsheet templates for everyday business tasks</h2>
-        <p class="muted">Download free, ready-to-use .xlsx templates that work in Excel and Google Sheets, each explained step by step. More are on the way.</p>
+        <p class="muted">Download free, ready-to-use .xlsx templates that work in Excel and Google Sheets, each explained step by step.</p>
         <a class="btn" href="/templates/">Explore Free Templates</a>
       </div>
       <div data-reveal>
         <ul class="tpl-list">{templates.map((t) => (
-          <li>{t.href ? <a href={t.href}>{t.name}</a> : t.name}{' '}{t.href ? <span class="badge">Free download</span> : <span class="note">coming soon</span>}</li>
+          <li><a href={t.href}>{t.name}</a>{' '}<span class="badge">Free download</span></li>
         ))}</ul>
       </div>
     </div>

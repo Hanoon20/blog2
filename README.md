@@ -21,7 +21,7 @@ Fields are validated by `src/content.config.ts`. New articles default to `status
 "Demo content" badge) until you set `status: published` after verifying every step yourself.
 
 ## Not connected yet (by design)
-- **Newsletter**: set `newsletter.endpoint` in `site.ts`. Until then the form is disabled.
+- **Newsletter**: set `newsletter.endpoint` in `site.ts`. Until then the newsletter section is hidden.
 - **AdSense**: set `ads.adsensePublisherId`. Until then no ad script loads.
 
 ## Deploy to Netlify
