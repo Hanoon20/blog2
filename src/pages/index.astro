@@ -4,19 +4,17 @@ import HeroVisual from '../components/HeroVisual.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { site } from '../config/site';
-import { getArticles, altsForStatic } from '../utils/articles';
+import { getArticles, altsForStatic, articleUrl } from '../utils/articles';
 import { websiteLd, organizationLd } from '../utils/seo';
 
 const articles = await getArticles();
 const lead = articles.find((a) => a.data.featured) ?? articles[0];
 const side = articles.filter((a) => a !== lead).slice(0, 2);
 const more = articles.filter((a) => a !== lead && !side.includes(a)).slice(0, 6);
-const templates = [
-  { name: 'Inventory tracker', href: '/templates/google-sheets-inventory-template/' },
-  { name: 'Expense tracker', href: '/excel/track-business-expenses-excel/' },
-  { name: 'Customer payment tracker', href: '/templates/customer-payment-tracker-template/' },
-  { name: 'Weekly planner', href: '/templates/weekly-planner-template-excel-google-sheets/' },
-];
+const templates = articles
+  .filter((a) => a.data.download)
+  .slice(0, 8)
+  .map((a) => ({ name: a.data.download!.title, href: articleUrl(a) }));
 ---
 <BaseLayout
   title={`${site.name} – Excel, Google Sheets & Business Automation Guides`}

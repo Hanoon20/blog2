@@ -9,10 +9,14 @@ npm run dev      # http://localhost:4321
 npm run build    # outputs to dist/
 npm run preview
 ```
-Requires Node 20+.
+Requires Node 22+.
+
+## Admin panel
+Posts, uploads and site settings can be edited at `/admin/`. See [ADMIN.md](ADMIN.md).
 
 ## Branding (two files)
-- `src/config/site.ts` – name, domain (`url`), logo text, author, socials, newsletter endpoint, AdSense ID, nav, categories
+- `src/config/settings.json` – name, domain (`url`), author, socials, newsletter endpoint, AdSense ID (editable in `/admin/`)
+- `src/config/site.ts` – nav and categories
 - `src/styles/tokens.css` – colours and fonts
 
 ## Adding an article
