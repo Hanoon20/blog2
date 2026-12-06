@@ -11,6 +11,7 @@ const shown = d.updatedDate ?? d.publishedDate;
   <div class="tile" aria-hidden={d.image ? undefined : 'true'}>
     {d.image ? <img src={d.image} alt={d.imageAlt ?? ''} loading="lazy" width="640" height="360" /> : categoryName(d.category, lang)}
   </div>
+  <div class="card-body">
   <div class="meta">
     <span class="cat">{categoryName(d.category, lang)}</span>
     <span>{readingMinutes(article)} {t(lang, 'min_read')}</span>
@@ -19,4 +20,5 @@ const shown = d.updatedDate ?? d.publishedDate;
   </div>
   <h3><a href={articleUrl(article)}>{d.title}</a></h3>
   <p>{d.description}</p>
+  </div>
 </article>
