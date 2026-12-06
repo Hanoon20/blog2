@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CategoryChips from '../../components/CategoryChips.astro';
 import { site } from '../../config/site';
 import { getArticles, altsForCategory } from '../../utils/articles';
 import { breadcrumbLd } from '../../utils/seo';
@@ -22,8 +23,11 @@ const alts = await altsForCategory(cat.slug);
   jsonLd={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: cat.name, path }])]}>
   <div class="container page">
     <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: cat.name }]} />
-    <h1>{cat.name}</h1>
-    <p class="lead muted">{cat.description}</p>
+    <header class="page-head">
+      <h1>{cat.name}</h1>
+      <p class="lead muted">{cat.description}</p>
+    </header>
+    <CategoryChips current={cat.slug} />
     {articles.length ? <div class="grid-3">{articles.map((a) => <ArticleCard article={a} />)}</div>
       : <div class="empty">Guides for this topic are being prepared. In the meantime, <a href="/blog/">browse all articles</a> or <a href="/search/">search</a>.</div>}
   </div>

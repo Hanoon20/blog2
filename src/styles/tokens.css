@@ -1,15 +1,45 @@
 :root {
-  --bg: #F8F9F6;
-  --text: #18211E;
-  --accent: #176B50;
-  --accent-dark: #0f5039;
-  --accent-soft: #E5EEE8;
-  --muted: #66716B;
-  --border: #DDE3DE;
-  --dark: #10231C;
-  --font-heading: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --radius: 6px;
-  --max: 1160px;
-  --header-h: 64px;
+  color-scheme: light;
+  --bg: #F6F7FB;
+  --surface: #FFFFFF;
+  --text: #0E1527;
+  --muted: #566079;
+  --border: #DFE3EE;
+  --border-strong: #C3CBDD;
+  --accent: #2B55F0;
+  --accent-dark: #1B3BC0;
+  --accent-soft: #E9EEFF;
+  --accent-ink: #FFFFFF;
+  --mark: #FFE27A;
+  --mark-soft: #FFF5CC;
+  --pos: #0F7B4B;
+  --dark: #0E1527;
+  --code-bg: #0E1527;
+  --code-text: #E6EBFA;
+  --font-heading: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --max: 1180px;
+  --header-h: 68px;
+  --shadow-pop: 0 1px 2px rgba(14, 21, 39, .06), 0 28px 56px -28px rgba(14, 21, 39, .35);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A0F1E;
+  --surface: #111933;
+  --text: #E7EBF7;
+  --muted: #A0AAC4;
+  --border: #222C4A;
+  --border-strong: #33405F;
+  --accent: #82A0FF;
+  --accent-dark: #B0C2FF;
+  --accent-soft: #17214A;
+  --accent-ink: #0A0F1E;
+  --mark-soft: #2B2710;
+  --pos: #4FD18B;
+  --dark: #0D1430;
+  --code-bg: #070B17;
+  --shadow-pop: 0 1px 2px rgba(0, 0, 0, .4), 0 28px 56px -28px rgba(0, 0, 0, .8);
 }

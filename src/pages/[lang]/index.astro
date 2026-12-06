@@ -31,7 +31,6 @@ const base = localePath(lang, '/');
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">{t(lang, 'hero_eyebrow')}</span>
         <h1>{t(lang, 'hero_h1')}</h1>
         <p class="lead">{t(lang, 'hero_lead')}</p>
         <div class="cta-row">
@@ -43,7 +42,7 @@ const base = localePath(lang, '/');
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section">
     <div class="container">
       <div class="section-head"><h2>{t(lang, 'featured')}</h2><a class="link-arrow" href={localePath(lang, '/blog/')}>{t(lang, 'all_articles')}</a></div>
       {lead ? (
@@ -56,13 +55,13 @@ const base = localePath(lang, '/');
   </section>
 
   {cats.length > 0 && (
-    <section class="section" style="padding-top:0">
+    <section class="section">
       <div class="container">
         <div class="section-head"><h2>{t(lang, 'topics')}</h2></div>
         <div class="cat-grid" data-reveal>
           {cats.map((c) => (
             <a class="cat-item" href={localePath(lang, `/${c.slug}/`)}>
-              <h3>{categoryName(c.slug, lang)}<span class="arr" aria-hidden="true">→</span></h3>
+              <h3>{categoryName(c.slug, lang)}</h3>
               <p>{categoryDesc(c.slug, lang)}</p>
             </a>
           ))}
@@ -72,7 +71,7 @@ const base = localePath(lang, '/');
   )}
 
   {more.length > 0 && (
-    <section class="section" style="padding-top:0">
+    <section class="section">
       <div class="container">
         <div class="section-head"><h2>{t(lang, 'more_tutorials')}</h2><a class="link-arrow" href={localePath(lang, '/blog/')}>{t(lang, 'view_all')}</a></div>
         <div class="grid-3">{more.map((a) => <ArticleCard article={a} />)}</div>
@@ -83,7 +82,6 @@ const base = localePath(lang, '/');
   <section class="section templates">
     <div class="container tpl-grid">
       <div data-reveal>
-        <span class="eyebrow">{t(lang, 'tpl_eyebrow')}</span>
         <h2>{t(lang, 'tpl_h2')}</h2>
         <p class="muted">{t(lang, 'tpl_p')}</p>
         <a class="btn" href="/templates/">{t(lang, 'tpl_cta')} ({t(lang, 'in_english')})</a>

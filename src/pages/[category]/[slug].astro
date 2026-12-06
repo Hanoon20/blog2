@@ -49,7 +49,6 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: categoryName(d.category), p
   <div class="container page">
     <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: categoryName(d.category), href: `/${d.category}/` }, { name: d.title }]} />
     <header class="article-head">
-      <span class="eyebrow">{categoryName(d.category)}</span>
       <h1>{d.title}</h1>
       <p class="lead muted">{d.description}</p>
       <p class="meta">

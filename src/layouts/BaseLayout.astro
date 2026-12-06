@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/source-serif-4';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
@@ -40,7 +40,8 @@ const xdefault = alternates.find((a) => a.code === 'en');
     {hreflangs.length > 0 && xdefault && <link rel="alternate" hreflang="x-default" href={abs(xdefault.url)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href="/rss.xml" />
-    <meta name="theme-color" content="#F8F9F6" />
+    <meta name="theme-color" content="#F6F7FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A0F1E" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:type" content={type} />
     <meta property="og:locale" content={L.htmlLang.replace('-', '_')} />
@@ -53,7 +54,7 @@ const xdefault = alternates.find((a) => a.code === 'en');
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
     {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage.getItem('theme');d.dataset.theme=(s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}catch(e){}})();</script>
     {site.ads.adsensePublisherId && (
       <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.ads.adsensePublisherId}`} crossorigin="anonymous"></script>
     )}

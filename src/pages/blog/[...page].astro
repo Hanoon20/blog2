@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Pagination from '../../components/Pagination.astro';
+import CategoryChips from '../../components/CategoryChips.astro';
 import { site } from '../../config/site';
 import { getArticles, altsForStatic } from '../../utils/articles';
 import { breadcrumbLd } from '../../utils/seo';
@@ -28,8 +29,11 @@ const title = n === 1 ? `All Tutorials & Guides | ${site.name}` : `Tutorials & G
   </Fragment>
   <div class="container page">
     <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Articles' }]} />
-    <h1>All tutorials</h1>
-    <p class="lead muted">Practical guides on spreadsheets, dashboards and automation, newest first.</p>
+    <header class="page-head">
+      <h1>All tutorials</h1>
+      <p class="lead muted">Practical guides on spreadsheets, dashboards and automation, newest first.</p>
+    </header>
+    <CategoryChips />
     {page.data.length ? <div class="grid-3">{page.data.map((a) => <ArticleCard article={a} />)}</div>
       : <div class="empty">No articles yet.</div>}
     <Pagination page={page} />

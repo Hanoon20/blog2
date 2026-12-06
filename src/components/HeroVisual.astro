@@ -1,27 +1,115 @@
 ---
-// Illustrative dashboard graphic (not real data).
+// Live mini-spreadsheet shown in the hero. Works without JavaScript (static values).
+const rows = [
+  { n: 2, item: 'Pens', qty: 10, price: 1.5 },
+  { n: 3, item: 'Notebooks', qty: 5, price: 3.25 },
+  { n: 4, item: 'Staplers', qty: 2, price: 8 },
+];
+const total = rows.reduce((s, r) => s + r.qty * r.price, 0);
 ---
-<div class="hero-visual float" role="img" aria-label="Illustration of a spreadsheet dashboard with a bar chart, trend line and data rows">
-  <svg viewBox="0 0 480 340" aria-hidden="true">
-    <rect x="0" y="0" width="480" height="36" fill="#E5EEE8" rx="4"/>
-    <circle cx="18" cy="18" r="5" fill="#176B50"/><rect x="34" y="14" width="90" height="8" rx="4" fill="#176B50" opacity=".35"/>
-    <rect x="0" y="50" width="148" height="62" rx="4" fill="#fff" stroke="#DDE3DE"/><rect x="12" y="64" width="50" height="6" rx="3" fill="#66716B" opacity=".4"/><rect x="12" y="82" width="80" height="14" rx="3" fill="#18211E"/>
-    <rect x="166" y="50" width="148" height="62" rx="4" fill="#fff" stroke="#DDE3DE"/><rect x="178" y="64" width="50" height="6" rx="3" fill="#66716B" opacity=".4"/><rect x="178" y="82" width="64" height="14" rx="3" fill="#176B50"/>
-    <rect x="332" y="50" width="148" height="62" rx="4" fill="#fff" stroke="#DDE3DE"/><rect x="344" y="64" width="50" height="6" rx="3" fill="#66716B" opacity=".4"/><rect x="344" y="82" width="72" height="14" rx="3" fill="#18211E"/>
-    <rect x="0" y="128" width="300" height="200" rx="4" fill="#fff" stroke="#DDE3DE"/>
-    <g fill="#176B50">
-      <rect class="bar" x="24"  y="236" width="30" height="72"  rx="2" opacity=".35"/>
-      <rect class="bar" x="68"  y="208" width="30" height="100" rx="2" opacity=".5"/>
-      <rect class="bar" x="112" y="224" width="30" height="84"  rx="2" opacity=".5"/>
-      <rect class="bar" x="156" y="184" width="30" height="124" rx="2" opacity=".7"/>
-      <rect class="bar" x="200" y="164" width="30" height="144" rx="2" opacity=".85"/>
-      <rect class="bar" x="244" y="148" width="30" height="160" rx="2"/>
-    </g>
-    <polyline class="trend" points="39,218 83,190 127,204 171,164 215,146 259,130" fill="none" stroke="#18211E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="316" y="128" width="164" height="200" rx="4" fill="#fff" stroke="#DDE3DE"/>
-    <path d="M316 168h164M316 208h164M316 248h164M316 288h164M380 128v200" stroke="#DDE3DE"/>
-    <g fill="#66716B" opacity=".45"><rect x="328" y="144" width="36" height="6" rx="3"/><rect x="328" y="184" width="30" height="6" rx="3"/><rect x="328" y="224" width="34" height="6" rx="3"/><rect x="328" y="264" width="28" height="6" rx="3"/></g>
-    <g fill="#176B50"><rect x="392" y="144" width="52" height="6" rx="3"/><rect x="392" y="184" width="40" height="6" rx="3"/><rect x="392" y="224" width="60" height="6" rx="3"/><rect x="392" y="264" width="46" height="6" rx="3"/></g>
-  </svg>
-  <p class="cap">Illustration, not real data</p>
-</div>
+<figure class="sheet" data-sheet>
+  <div class="bar" aria-hidden="true">
+    <span class="name" data-name>D5</span>
+    <span class="fx">fx</span>
+    <span class="formula" data-formula>=SUM(D2:D4)</span>
+  </div>
+  <table>
+    <thead>
+      <tr><th class="corner" scope="col"><span class="sr-only">Row</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1</th>
+        <td class="head">Item</td><td class="head r">Qty</td><td class="head r">Price</td><td class="head r">Total</td>
+      </tr>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.n}</th>
+          <td>{r.item}</td>
+          <td class="r" data-ref={`B${r.n}`} data-f={String(r.qty)}>
+            <input type="number" inputmode="decimal" min="0" max="9999" value={r.qty} data-qty data-price={r.price} aria-label={`Quantity of ${r.item}`} />
+          </td>
+          <td class="r num">{r.price.toFixed(2)}</td>
+          <td class="r num" tabindex="0" data-ref={`D${r.n}`} data-f={`=B${r.n}*C${r.n}`} data-line>{(r.qty * r.price).toFixed(2)}</td>
+        </tr>
+      ))}
+      <tr class="sum">
+        <th scope="row">5</th>
+        <td colspan="3" class="head">Order total</td>
+        <td class="r num sel" tabindex="0" data-ref="D5" data-f="=SUM(D2:D4)" data-sum><output>{total.toFixed(2)}</output></td>
+      </tr>
+    </tbody>
+  </table>
+  <figcaption>Change a quantity. The total recalculates the way it does in Excel and Google Sheets.</figcaption>
+</figure>
+
+<style>
+  .sheet{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-pop);overflow:hidden;font-family:var(--font-heading)}
+  .bar{display:flex;align-items:center;gap:.7rem;padding:.55rem .8rem;border-bottom:1px solid var(--border);font-size:.9rem;background:color-mix(in srgb,var(--text) 3%,var(--surface))}
+  .name{min-width:3rem;padding:.15rem .5rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);font:600 .82rem var(--font-mono);text-align:center}
+  .fx{font:italic 600 .95rem var(--font-body);color:var(--muted)}
+  .formula{font:400 .9rem var(--font-mono);color:var(--text);min-height:1.4em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95rem}
+  th,td{border:1px solid var(--border);padding:0;height:46px}
+  thead th,tbody th{background:color-mix(in srgb,var(--text) 4%,var(--surface));color:var(--muted);font:600 .75rem var(--font-heading);text-align:center}
+  thead th:first-child,tbody th{width:2.4rem}
+  thead th{height:28px}
+  tr>:first-child{border-left:0}tr>:last-child{border-right:0}thead tr:first-child>*{border-top:0}tbody tr:last-child>*{border-bottom:0}
+  td{padding:0 .75rem;position:relative}
+  td.head{font-weight:650;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+  td.r{text-align:right}
+  .num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+  .sum td.head{font-weight:700}
+  .sum td.num output{font-weight:700;color:var(--pos)}
+  td input{width:100%;height:100%;border:0;background:transparent;color:inherit;text-align:right;font:inherit;font-family:var(--font-mono);font-variant-numeric:tabular-nums;padding:0;-moz-appearance:textfield;appearance:textfield}
+  td input::-webkit-outer-spin-button,td input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  td input:focus-visible,td:focus-visible{outline:none}
+  td.sel,td:focus-within,td[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;z-index:1}
+  td.sel::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--accent);border:2px solid var(--surface);z-index:2}
+  td[tabindex]{cursor:cell}
+  figcaption{padding:.8rem 1rem;border-top:1px solid var(--border);color:var(--muted);font-size:.86rem}
+  @media (max-width:420px){td{padding:0 .5rem}.formula{font-size:.8rem}}
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-sheet]');
+  if (root) {
+    const nameEl = root.querySelector<HTMLElement>('[data-name]')!;
+    const formulaEl = root.querySelector<HTMLElement>('[data-formula]')!;
+    const sumEl = root.querySelector<HTMLElement>('[data-sum] output')!;
+    const inputs = [...root.querySelectorAll<HTMLInputElement>('input[data-qty]')];
+    const lines = [...root.querySelectorAll<HTMLElement>('[data-line]')];
+    const refCells = [...root.querySelectorAll<HTMLElement>('[data-ref]')];
+    let touched = false;
+
+    const select = (td: HTMLElement) => {
+      root.querySelectorAll('.sel').forEach((x) => x.classList.remove('sel'));
+      td.classList.add('sel');
+      nameEl.textContent = td.dataset.ref ?? '';
+      formulaEl.textContent = td.dataset.f ?? '';
+    };
+    const calc = () => {
+      let total = 0;
+      inputs.forEach((inp, i) => {
+        const qty = Math.min(9999, Math.max(0, Number(inp.value) || 0));
+        const line = qty * Number(inp.dataset.price);
+        lines[i].textContent = line.toFixed(2);
+        inp.closest('td')!.dataset.f = String(qty);
+        total += line;
+      });
+      sumEl.textContent = total.toFixed(2);
+    };
+    inputs.forEach((inp) => inp.addEventListener('input', () => { calc(); select(inp.closest('td')!); }));
+    refCells.forEach((td) => {
+      td.addEventListener('focusin', () => { touched = true; select(td); });
+      td.addEventListener('pointerdown', () => { touched = true; select(td); });
+    });
+
+    // One orchestrated moment on load: walk the selection from input to result.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const byRef = (r: string) => refCells.find((c) => c.dataset.ref === r)!;
+      const steps = ['B2', 'D2', 'D5'];
+      steps.forEach((ref, i) => setTimeout(() => { if (!touched) select(byRef(ref)); }, 700 + i * 650));
+    }
+  }
+</script>
