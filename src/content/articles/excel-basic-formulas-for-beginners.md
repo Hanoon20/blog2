@@ -11,131 +11,318 @@ seoDescription: "The 12 basic Excel formulas for new employees and students, wit
 related: ["google-sheets-for-beginners-tutorial", "excel-sumifs-tutorial", "xlookup-vs-vlookup"]
 status: published
 ---
-Most office spreadsheet work uses the same small set of formulas. Learn these twelve and you can total an order, find the highest sale, clean up messy text and show today's date. Every example below uses one small table, so you can type it in and check each answer.
+Starting a new office job often means working with spreadsheets. You might need to calculate sales totals, check quantities, prepare reports or clean up information copied from different systems.
 
-## The sample data
+The good news is that you don't need to know hundreds of Excel functions to get started.
 
-Type this into cells **A1:D4**. In **D2** enter `=B2*C2` and fill it down to D4.
+A small group of formulas can handle many everyday spreadsheet tasks. Once you understand these 12, you'll find it much easier to work with numbers, organize information and complete routine office tasks.
+
+In this guide, we'll use one simple example throughout. You can follow along in Excel, enter each formula yourself and compare your results.
+
+## First, let's create a small Excel table
+
+Before trying the formulas, open a blank Excel workbook and enter the following information, starting from cell A1. Type the headings and the three columns of data. Leave the "Line total" column empty for now, because we will calculate it with a formula.
 
 | Item | Qty | Price | Line total |
-|---|---|---|---|
-| Pens | 10 | 1.50 | 15.00 |
-| Notebooks | 5 | 3.25 | 16.25 |
-| Staplers | 2 | 8.00 | 16.00 |
+|---|---:|---:|---:|
+| Pens | 10 | 1.50 | |
+| Notebooks | 5 | 3.25 | |
+| Staplers | 2 | 8.00 | |
 
-Formulas always start with `=`. A range such as `D2:D4` means "from D2 down to D4".
+Your headings should be in A1:D1, and your three products should occupy rows 2–4.
 
-## 1. SUM: add numbers
+In cell D2, enter:
 
-```text
-=SUM(D2:D4)
-```
+`=B2*C2`
 
-Result: **47.25** (15 + 16.25 + 16).
+This multiplies the quantity by the price. Drag the formula down to D4 to calculate the remaining line totals. You should now see 15.00, 16.25 and 16.00 in D2:D4.
 
-## 2. AVERAGE: the mean
+**One thing to remember:** Every Excel formula starts with an equals sign (`=`). Also, a reference such as `D2:D4` means all cells from D2 through D4.
 
-```text
-=AVERAGE(D2:D4)
-```
+## 1. SUM – Add numbers together
 
-Result: **15.75**.
+Imagine your manager asks you to calculate the total value of these three products. Instead of adding each number manually, use SUM.
 
-## 3. COUNT: how many numbers
+**Formula:**
 
-```text
-=COUNT(B2:B4)
-```
+`=SUM(D2:D4)`
 
-Result: **3**. COUNT only counts cells that contain numbers.
+**Result: 47.25**
 
-## 4. COUNTA: how many filled cells
+It adds 15.00, 16.25 and 16.00 together.
 
-```text
-=COUNTA(A1:A4)
-```
+SUM is particularly useful when preparing sales reports, calculating expenses, checking stock values or adding up daily transactions.
 
-Result: **4**. COUNTA counts anything that is not empty, including the heading and text.
+## 2. AVERAGE – Calculate the average
 
-## 5. MAX and 6. MIN
+Sometimes, knowing the total isn't enough. You may also want to know the average value of your sales or expenses.
 
-```text
-=MAX(D2:D4)    → 16.25
-=MIN(D2:D4)    → 15
-```
+**Formula:**
 
-## 7. ROUND: tidy decimals
+`=AVERAGE(D2:D4)`
 
-```text
-=ROUND(AVERAGE(D2:D4), 1)
-```
+**Result: 15.75**
 
-Result: **15.8**. The second number is how many decimal places to keep.
+Excel adds the three line totals and divides the result by the number of numeric values.
 
-## 8. IF: make a decision
+You can use AVERAGE to calculate average sales, employee performance scores or average monthly expenses.
 
-```text
-=IF(D2>=16, "Big order", "Small order")
-```
+## 3. COUNT – Count cells containing numbers
 
-For D2 (15) the result is **Small order**. Fill down and D3 shows **Big order**. The pattern is `IF(test, result if true, result if false)`.
+Suppose you have a list of quantities and want to know how many numeric entries are available.
 
-## 9. SUMIF: total only some rows
+**Formula:**
 
-```text
-=SUMIF(B2:B4, ">=5", D2:D4)
-```
+`=COUNT(B2:B4)`
 
-Result: **31.25**. It adds the line totals only where Qty is 5 or more (15 + 16.25). For several conditions, see the [SUMIFS tutorial](/excel/excel-sumifs-tutorial/).
+**Result: 3**
 
-## 10. TRIM: remove extra spaces
+COUNT only counts cells containing numbers (dates also count, because Excel stores dates as numbers). It does not count ordinary text or empty cells.
 
-If A6 holds `  hello    world ` with stray spaces:
+This is useful when checking how many records contain numeric information.
 
-```text
-=TRIM(A6)
-```
+## 4. COUNTA – Count cells that are not empty
 
-Result: **hello world**. TRIM is the first thing to try when a lookup fails for no obvious reason.
+COUNT and COUNTA sound similar, but they do different jobs.
 
-## 11. Join text with &
+COUNTA counts cells that contain something, including text, numbers and other non-empty values.
 
-```text
-=A2&" x"&B2
-```
+**Formula:**
 
-Result: **Pens x10**. The `&` symbol glues text and cell values together.
+`=COUNTA(A1:A4)`
 
-## 12. TODAY: the current date
+**Result: 4**
 
-```text
-=TODAY()
-```
+Why? Because A1 contains the heading Item, while A2, A3 and A4 contain product names.
 
-It shows today's date and updates every day, which is useful for due dates and "days left" calculations such as `=D8-TODAY()`.
+This is useful when counting customer names, product lists or completed entries in a spreadsheet.
 
-## Two habits that save hours
+## 5. MAX – Find the highest value
 
-**Absolute references.** When you copy a formula, cell references move. To lock one, add dollar signs: `$B$1`. Press **F4** after clicking a reference to add them. Use this for a tax rate or a fixed price that every row should refer to.
+When reviewing sales or expenses, you may want to identify the largest amount.
 
-**Check the result.** After writing a formula, ask yourself whether the answer is the right size. If three line totals of about 16 give 47.25, that is believable. If you get 4725, something is wrong.
+**Formula:**
 
-## Common errors and what they mean
+`=MAX(D2:D4)`
 
-| Error | Meaning | Usual fix |
+**Result: 16.25**
+
+MAX returns the largest number in the selected range.
+
+For example, you could use it to find the highest daily sale, most expensive product or largest order.
+
+## 6. MIN – Find the lowest value
+
+MIN does the opposite of MAX. It finds the smallest number in a range.
+
+**Formula:**
+
+`=MIN(D2:D4)`
+
+**Result: 15.00**
+
+This can help you identify the lowest sale, cheapest product or smallest transaction in a report.
+
+## 7. ROUND – Control decimal places
+
+Working with prices and financial reports often means dealing with decimal values.
+
+ROUND changes a number so that it has only the number of decimal places you need. Note that it changes the actual value stored in the cell, not just how it looks. If you only want to change how a number is displayed, use the cell's number format instead.
+
+**Formula:**
+
+`=ROUND(AVERAGE(D2:D4),1)`
+
+**Result: 15.8**
+
+The second argument, `1`, tells Excel to keep one decimal place.
+
+For two decimal places, use `2` instead.
+
+For example:
+
+`=ROUND(15.756,2)`
+
+Result: 15.76.
+
+This is useful when preparing reports and presenting calculated figures neatly.
+
+## 8. IF – Make decisions automatically
+
+This is one of the most useful formulas to learn for everyday office work.
+
+Imagine you want Excel to classify orders as either Big order or Small order based on their line total.
+
+**Formula:**
+
+`=IF(D2>=16,"Big order","Small order")`
+
+**Result for D2: Small order**
+
+Because D2 contains 15.00, it does not meet the condition of 16 or more.
+
+When you copy the formula down, D3 returns Big order because its value is 16.25, and D4 also returns Big order because 16.00 meets the condition of 16 or more.
+
+The IF function follows a simple pattern:
+
+`=IF(condition,value_if_true,value_if_false)`
+
+You can use it to check payment status, identify low stock, classify sales and highlight records that need attention.
+
+## 9. SUMIF – Add only the numbers that meet a condition
+
+Imagine you have a larger product list and only want to calculate the total value of orders where the quantity is five or more.
+
+You don't need to filter the table and add the values manually.
+
+**Formula:**
+
+`=SUMIF(B2:B4,">=5",D2:D4)`
+
+**Result: 31.25**
+
+Here's what each part means:
+
+- `B2:B4` – The range Excel checks.
+- `">=5"` – The condition: quantity must be five or more.
+- `D2:D4` – The values Excel adds when the condition is met.
+
+Only Pens and Notebooks meet the condition, so Excel adds 15.00 and 16.25.
+
+If you need to apply multiple conditions, see our [SUMIFS tutorial](/excel/excel-sumifs-tutorial/).
+
+## 10. TRIM – Remove unnecessary spaces from text
+
+Have you ever copied a customer name or product code from another system, only to find that an Excel lookup doesn't work?
+
+Sometimes, the problem is extra spaces in the text.
+
+For this example, enter the following text in A6, including the extra spaces:
+
+`   hello world   `
+
+Now enter this in another cell, for example B6:
+
+`=TRIM(A6)`
+
+**Result: hello world**
+
+TRIM removes unnecessary leading and trailing spaces and reduces repeated spaces between words to a single space.
+
+This is particularly helpful when cleaning customer lists, product names and information imported from other systems. (Text copied from web pages sometimes contains non-breaking spaces, which TRIM does not remove.)
+
+A small detail like an extra space can cause unexpected problems when matching text.
+
+## 11. Join text with the & operator
+
+Sometimes, you need to combine information from two different cells into one result.
+
+For example, you may want to display a product name together with its quantity.
+
+**Formula:**
+
+`=A2&" x"&B2`
+
+**Result: Pens x10**
+
+The `&` symbol joins text and cell values together. Strictly speaking, it is an operator rather than a function, but it is used in formulas every day.
+
+You can also use it to combine first and last names, create product descriptions or build simple reference labels.
+
+For example:
+
+`=A2&" - Quantity: "&B2`
+
+Result: Pens - Quantity: 10
+
+## 12. TODAY – Display the current date
+
+If you regularly prepare reports, monitor deadlines or track outstanding payments, knowing today's date can be useful.
+
+**Formula:**
+
+`=TODAY()`
+
+Excel automatically displays the current date and updates it when the workbook recalculates.
+
+You can also use it to calculate how many days remain until a deadline.
+
+For example, enter a future due date in F2, then use this in another cell:
+
+`=F2-TODAY()`
+
+This returns the number of days between today and the due date, provided F2 contains a valid Excel date. If Excel shows the answer as a date instead of a number, change the cell's format to General or Number.
+
+Keep in mind that TODAY is a changing formula. Its result is not a permanently fixed date.
+
+## Two Excel habits that can save you time
+
+Knowing formulas is useful, but understanding how to work with them properly is just as important.
+
+### 1. Learn absolute cell references
+
+When you copy a formula to another row, Excel normally adjusts its cell references automatically.
+
+Sometimes, however, you need a reference to stay fixed.
+
+For example, imagine your tax rate (say 10%, entered as 0.1) is stored in cell G1, away from your table. You want every row in your report to use that same rate to calculate the tax on each line total.
+
+Use an absolute reference in H2:
+
+`=D2*$G$1`
+
+The dollar signs lock the reference to G1. When you copy the formula down to H3 and H4, D2 changes to D3 and D4, but $G$1 stays the same.
+
+You can also select a cell reference in the formula bar and press F4 to toggle reference types in Excel for Windows.
+
+### 2. Always check whether the result makes sense
+
+Don't assume a formula is correct just because Excel displays a number.
+
+Let's say you have three product totals of approximately 15, 16 and 16. A combined total of around 47 makes sense.
+
+If Excel suddenly returns 4,725, stop and check your formula, cell references and number formats.
+
+A quick manual check can prevent mistakes from appearing in your reports.
+
+## Common Excel errors and what they mean
+
+At some point, you'll probably see an error message instead of the result you expected. Don't panic. Most common errors give you a clue about what went wrong.
+
+| Error | What it usually means | What to check |
 |---|---|---|
-| `#DIV/0!` | Dividing by zero or an empty cell | Check the divisor, or wrap in IFERROR |
-| `#NAME?` | Excel does not recognise a name | Check the spelling of the function |
-| `#VALUE!` | Wrong type of data, for example text in a calculation | Look for text typed where a number belongs |
-| `#REF!` | A referenced cell was deleted | Rewrite the reference |
-| `####` | The column is too narrow | Widen the column |
+| #DIV/0! | A number is being divided by zero or a blank cell | Check the divisor |
+| #NAME? | Excel doesn't recognize a name in the formula | Check function spelling and text quotation marks |
+| #VALUE! | The formula contains an unexpected data type | Check whether numbers are stored as text |
+| #REF! | A cell reference is no longer valid | Check whether referenced cells were deleted |
+| #### | The column is too narrow to display the value, or a date/time result is negative | Widen the column and check the calculation |
 
-## Practise this week
+These are common causes, not every possible cause. If you encounter an unfamiliar error, check the formula and the data it references before changing anything.
 
-1. Rebuild the table above and check every result.
-2. Add a new row and make sure the totals update.
-3. Replace the item names with your own project and write formulas for your real data.
+Microsoft also provides a useful guide to [detecting and correcting formula errors in Excel](https://support.microsoft.com/en-us/excel/detect-formula-errors-in-excel).
 
-## Keep learning
+## Practise these formulas this week
 
-Move on to lookups with [XLOOKUP vs VLOOKUP](/excel/xlookup-vs-vlookup/), summarise data with [pivot tables](/excel/excel-pivot-table-beginners/), or compare with the free Google version in the [Google Sheets beginner tutorial](/google-sheets/google-sheets-for-beginners-tutorial/).
+Reading about Excel formulas is a good start, but you'll understand them much better when you actually use them.
+
+Try these small exercises:
+
+1. Rebuild the product table from the beginning.
+2. Calculate the total and average using SUM and AVERAGE.
+3. Add two more products and update your formulas.
+4. Use IF to classify products based on their total value.
+5. Try TRIM with a few customer names containing extra spaces.
+6. Use TODAY to calculate the days remaining until a future deadline.
+
+You don't need to memorise everything on the first day. Practise a few formulas at a time and use them in your own spreadsheets.
+
+## What should you learn next?
+
+Once you're comfortable with these basics, there are a few useful Excel topics worth exploring.
+
+- **[SUMIFS](/excel/excel-sumifs-tutorial/):** Calculate totals using multiple conditions.
+- **[XLOOKUP vs VLOOKUP](/excel/xlookup-vs-vlookup/):** Find information from another table.
+- **[Pivot Tables](/excel/excel-pivot-table-beginners/):** Summarise large amounts of data without writing complicated formulas.
+- **[Google Sheets](/google-sheets/google-sheets-for-beginners-tutorial/):** Apply many of the same spreadsheet concepts using Google's free spreadsheet tool.
+
+**Final thought:** You don't need to become an Excel expert to be useful in an office. Start with the formulas you use regularly, understand what each one does, and gradually build your skills. Even a few well-understood formulas can make everyday spreadsheet work much easier.
